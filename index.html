@@ -8,6 +8,7 @@
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Khmer:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -110,11 +111,17 @@
             id="searchInput"
             type="text"
             placeholder="ស្វែងរកឈ្មោះគ្រឿងបន្លាស់ កូដផលិតផល ឬម៉ូដែលម៉ូតូ (ឧ. សំបកកង់, Dream 125, NGK)..."
-            class="w-full pl-11 pr-24 py-3.5 rounded-xl bg-white text-slate-900 placeholder-slate-400 text-sm sm:text-base shadow-lg focus:outline-none focus:ring-2 focus:ring-amber-400"
+            class="w-full pl-11 pr-36 py-3.5 rounded-xl bg-white text-slate-900 placeholder-slate-400 text-sm sm:text-base shadow-lg focus:outline-none focus:ring-2 focus:ring-amber-400"
           />
-          <button id="clearSearchBtn" type="button" class="hidden absolute right-3 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-medium transition">
-            សម្អាត
-          </button>
+          <div class="absolute right-2.5 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
+            <button id="clearSearchBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-medium transition">
+              សម្អាត
+            </button>
+            <button id="scanBarcodeBtn" type="button" title="ស្កេន Barcode" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-semibold transition shadow-xs">
+              <i data-lucide="scan-barcode" class="w-4 h-4"></i>
+              <span class="hidden sm:inline">ស្កេន</span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -364,8 +371,18 @@
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label for="formCode" class="block text-xs font-medium text-slate-700 mb-1">កូដគ្រឿងបន្លាស់ (ស្វ័យប្រវត្តិ)</label>
-            <input id="formCode" type="text" readonly class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-100 text-slate-600 font-mono text-xs sm:text-sm focus:outline-none cursor-not-allowed" />
+            <label for="formCode" class="block text-xs font-medium text-slate-700 mb-1">កូដគ្រឿងបន្លាស់ (ប៉ាកូដ / ១០ខ្ទង់)</label>
+            <div class="flex items-center gap-1.5">
+              <input id="formCode" type="text" required placeholder="ស្កេន ឬ Generate កូដ ១០ខ្ទង់" class="w-full min-w-0 px-3 py-2 rounded-lg border border-slate-300 bg-white text-slate-900 font-mono text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+              <button id="scanFormCodeBtn" type="button" title="ស្កេនប៉ាកូដ" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-semibold transition">
+                <i data-lucide="scan-barcode" class="w-4 h-4"></i>
+                <span>ស្កេន</span>
+              </button>
+              <button id="generateFormCodeBtn" type="button" title="Generate កូដ ១០ខ្ទង់ស្វ័យប្រវត្តិ" class="shrink-0 inline-flex items-center gap-1 px-2.5 py-2 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                <span>១០ខ្ទង់</span>
+              </button>
+            </div>
           </div>
           <div>
             <label for="formBrand" class="block text-xs font-medium text-slate-700 mb-1">ម៉ាក / ប្រភព *</label>
@@ -615,6 +632,37 @@
       <div class="flex justify-end gap-2">
         <button id="sheetConfirmNoBtn" type="button" class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 text-sm font-medium hover:bg-slate-50">No (ទេ)</button>
         <button id="sheetConfirmYesBtn" type="button" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold">Yes (បាទ/ចាស)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Barcode Scanner Modal -->
+  <div id="barcodeScannerModal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-xs">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl overflow-hidden border border-slate-200">
+      <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i data-lucide="scan-barcode" class="w-5 h-5 text-amber-400"></i>
+          <h3 class="font-bold text-base">ស្កេន Barcode / កូដទំនិញ</h3>
+        </div>
+        <button id="closeBarcodeModalBtn" type="button" class="p-1 rounded-lg hover:bg-slate-800 text-slate-300">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-4 space-y-3">
+        <div id="barcodeReaderContainer" class="w-full rounded-xl overflow-hidden bg-slate-950 min-h-[240px] flex items-center justify-center text-xs text-slate-400">
+          កំពុងបើកកាមេរ៉ា...
+        </div>
+        <p id="barcodeScannerStatus" class="text-xs text-center text-slate-600">
+          ដាក់ Barcode ឱ្យចំកណ្តាលកាមេរ៉ា ដើម្បីស្វែងរកដោយស្វ័យប្រវត្តិ
+        </p>
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-200">
+          <label class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-xs font-medium text-slate-700 cursor-pointer transition">
+            <i data-lucide="image" class="w-4 h-4"></i>
+            <span>រើសរូបភាព Barcode</span>
+            <input id="barcodeImageFileInput" type="file" accept="image/*" capture="environment" class="hidden" />
+          </label>
+          <button id="cancelBarcodeModalBtn" type="button" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">បិទ</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1554,14 +1602,11 @@
       }
 
       function generateAutoPartCode() {
-        const prefix = 'SMP-';
-        let num = parts.length + 1;
-        let code = prefix + String(num).padStart(4, '0');
-        const existing = new Set(parts.map((p) => p.partCode));
-        while (existing.has(code)) {
-          num += 1;
-          code = prefix + String(num).padStart(4, '0');
-        }
+        const existing = new Set(parts.map((p) => String(p.partCode || '').trim()));
+        let code = '';
+        do {
+          code = String(Math.floor(1000000000 + Math.random() * 9000000000));
+        } while (existing.has(code));
         return code;
       }
 
@@ -1825,6 +1870,116 @@
           searchInput.value = '';
           clearSearchBtn.classList.add('hidden');
           renderParts();
+        });
+
+        let html5QrScanner = null;
+        let barcodeTargetCallback = null;
+
+        async function stopBarcodeScanner() {
+          if (html5QrScanner) {
+            try {
+              if (html5QrScanner.isScanning) {
+                await html5QrScanner.stop();
+              }
+              await html5QrScanner.clear();
+            } catch (e) {}
+            html5QrScanner = null;
+          }
+          document.getElementById('barcodeScannerModal').classList.add('hidden');
+        }
+
+        function applyScannedBarcode(codeText) {
+          const code = (codeText || '').trim();
+          if (!code) return;
+          if (typeof barcodeTargetCallback === 'function') {
+            barcodeTargetCallback(code);
+          } else {
+            filters.search = code;
+            searchInput.value = code;
+            clearSearchBtn.classList.remove('hidden');
+            renderParts();
+            showToast('បានស្កេនកូដ: ' + code);
+          }
+          barcodeTargetCallback = null;
+        }
+
+        async function openBarcodeScanner(onScanned = null) {
+          barcodeTargetCallback = typeof onScanned === 'function' ? onScanned : null;
+          const modal = document.getElementById('barcodeScannerModal');
+          const statusEl = document.getElementById('barcodeScannerStatus');
+          const readerEl = document.getElementById('barcodeReaderContainer');
+          modal.classList.remove('hidden');
+          if (window.lucide) window.lucide.createIcons();
+
+          if (typeof window.Html5Qrcode !== 'function') {
+            readerEl.innerHTML = '<div class="p-4 text-center text-rose-400">មិនអាចផ្ទុកម៉ាស៊ីនស្កេនបានទេ សូមពិនិត្យអ៊ីនធឺណិត</div>';
+            return;
+          }
+
+          readerEl.innerHTML = '';
+          statusEl.textContent = 'កំពុងបើកកាមេរ៉ា...';
+          html5QrScanner = new window.Html5Qrcode('barcodeReaderContainer');
+
+          const scanConfig = {
+            fps: 10,
+            qrbox: { width: 250, height: 140 },
+            aspectRatio: 1.333
+          };
+          const onSuccess = async (decodedText) => {
+            await stopBarcodeScanner();
+            applyScannedBarcode(decodedText);
+          };
+
+          try {
+            await html5QrScanner.start({ facingMode: 'environment' }, scanConfig, onSuccess, () => {});
+            statusEl.textContent = 'ដាក់ Barcode ឱ្យចំកណ្តាលកាមេរ៉ា ដើម្បីស្វែងរកដោយស្វ័យប្រវត្តិ';
+          } catch (err1) {
+            try {
+              const cameras = await window.Html5Qrcode.getCameras();
+              if (cameras && cameras.length > 0) {
+                const cam = cameras.find((c) => /back|rear|environment/i.test(c.label || '')) || cameras[0];
+                await html5QrScanner.start(cam.id, scanConfig, onSuccess, () => {});
+                statusEl.textContent = 'ដាក់ Barcode ឱ្យចំកណ្តាលកាមេរ៉ា ដើម្បីស្វែងរកដោយស្វ័យប្រវត្តិ';
+                return;
+              }
+            } catch (err2) {}
+            const isInsecure = location.protocol !== 'https:' && location.hostname !== 'localhost';
+            statusEl.textContent = isInsecure
+              ? 'ត្រូវបើកតាម Link https:// (ដូចជា GitHub Pages) ទើបអាចបើកកាមេរ៉ាផ្ទាល់បាន — ឬចុច «រើសរូបភាព Barcode»'
+              : 'មិនអាចបើកកាមេរ៉ាផ្ទាល់បានទេ (អាចមកពីការបើកក្នុង Canvas ឬមិនទាន់អនុញ្ញាតសិទ្ធិកាមេរ៉ា) — សូមប្រើ «រើសរូបភាព Barcode» ជំនួស';
+          }
+        }
+
+        document.getElementById('scanBarcodeBtn').addEventListener('click', () => openBarcodeScanner(null));
+        document.getElementById('scanFormCodeBtn').addEventListener('click', () => {
+          openBarcodeScanner((code) => {
+            document.getElementById('formCode').value = code;
+            showToast('បានស្កេនកូដគ្រឿងបន្លាស់: ' + code);
+          });
+        });
+        document.getElementById('generateFormCodeBtn').addEventListener('click', () => {
+          document.getElementById('formCode').value = generateAutoPartCode();
+          showToast('បានបង្កើតកូដ ១០ខ្ទង់ស្វ័យប្រវត្តិ');
+        });
+        document.getElementById('closeBarcodeModalBtn').addEventListener('click', stopBarcodeScanner);
+        document.getElementById('cancelBarcodeModalBtn').addEventListener('click', stopBarcodeScanner);
+        document.getElementById('barcodeImageFileInput').addEventListener('change', async (e) => {
+          const file = e.target.files && e.target.files[0];
+          e.target.value = '';
+          if (!file || typeof window.Html5Qrcode !== 'function') return;
+          const statusEl = document.getElementById('barcodeScannerStatus');
+          try {
+            if (html5QrScanner && html5QrScanner.isScanning) {
+              await html5QrScanner.stop();
+            }
+            const fileScanner = html5QrScanner || new window.Html5Qrcode('barcodeReaderContainer');
+            statusEl.textContent = 'កំពុងអាន Barcode ពីរូបភាព...';
+            const decodedText = await fileScanner.scanFile(file, true);
+            await stopBarcodeScanner();
+            applyScannedBarcode(decodedText);
+          } catch (err) {
+            statusEl.textContent = 'រកមិនឃើញ Barcode ក្នុងរូបភាពនេះទេ សូមសាកល្បងម្ដងទៀត';
+          }
         });
 
         document.getElementById('categoryChips').addEventListener('click', (e) => {
