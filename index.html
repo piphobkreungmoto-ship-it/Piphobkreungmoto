@@ -1929,35 +1929,66 @@
         return res;
       }
 
-      // Export CSV
+      // Export CSV (Full catalog in Khmer)
       function exportCsv() {
-        const filtered = getFilteredParts();
-        const headers = ['ID', 'Name_KM', 'Name_EN', 'Part_Code', 'Brand', 'Category', 'Tier', 'Min_USD', 'Avg_USD', 'Max_USD', 'Avg_KHR', 'Models'];
-        const rows = filtered.map((p) => [
-          p.id,
-          `"${(p.nameKm || '').replace(/"/g, '""')}"`,
-          `"${(p.nameEn || '').replace(/"/g, '""')}"`,
-          `"${(p.partCode || '').replace(/"/g, '""')}"`,
-          `"${(p.brand || '').replace(/"/g, '""')}"`,
-          p.category,
-          p.tier,
-          p.priceMinUsd,
-          p.priceAvgUsd,
-          p.priceMaxUsd,
-          Math.round(p.priceAvgUsd * settings.exchangeRate),
-          `"${(p.models || []).join('; ').replace(/"/g, '""')}"`
-        ].join(','));
+        const rate = settings.exchangeRate || 4000;
+        const headers = [
+          'ល.រ',
+          'លេខសម្គាល់',
+          'ឈ្មោះគ្រឿងបន្លាស់',
+          'កូដគ្រឿងបន្លាស់',
+          'ម៉ាក / ប្រភព',
+          'ប្រភេទគ្រឿង',
+          'កម្រិតគុណភាព',
+          'ឯកតា',
+          'តម្លៃរាយ (៛)',
+          'តម្លៃដុំ (៛)',
+          'តម្លៃសេវា (៛)',
+          'តម្លៃរាយ ($)',
+          'តម្លៃដុំ ($)',
+          'តម្លៃសេវា ($)',
+          'ម៉ូដែលម៉ូតូ',
+          'កំណត់ចំណាំ'
+        ];
+        const esc = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+        const rows = parts.map((p, idx) => {
+          const catObj = CATEGORIES.find((c) => c.id === p.category);
+          const catLabel = catObj ? catObj.label : (p.category || 'ផ្សេងៗ');
+          const tierObj = TIER_LABELS[p.tier];
+          const tierLabel = tierObj ? tierObj.text : (p.tier || 'ធម្មតា');
+          const retailUsd = Number(p.priceAvgUsd) || 0;
+          const wholesaleUsd = Number(p.wholesaleUsd != null ? p.wholesaleUsd : p.priceMinUsd) || 0;
+          const serviceUsd = Number(p.serviceUsd != null ? p.serviceUsd : 1.0) || 0;
+          return [
+            idx + 1,
+            esc(p.id),
+            esc(p.nameKm || ''),
+            esc(p.partCode || ''),
+            esc(p.brand || ''),
+            esc(catLabel),
+            esc(tierLabel),
+            esc(p.unit || 'ឯកតា'),
+            Math.round(retailUsd * rate),
+            Math.round(wholesaleUsd * rate),
+            Math.round(serviceUsd * rate),
+            retailUsd,
+            wholesaleUsd,
+            serviceUsd,
+            esc((p.models || []).join('; ')),
+            esc(p.notesKm || '')
+          ].join(',');
+        });
         const csv = '\uFEFF' + [headers.join(','), ...rows].join('\n');
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'motoparts_kh_prices.csv';
+        a.download = 'បញ្ជីតម្លៃគ្រឿងបន្លាស់ម៉ូតូ.csv';
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showToast('បានទាញយកឯកសារ CSV រួចរាល់');
+        showToast(`បានទាញយកទិន្នន័យទាំង ${parts.length} មុខជាភាសាខ្មែររួចរាល់`);
       }
 
       // Event Listeners
@@ -2591,28 +2622,72 @@
               showToast('ឯកសារ CSV មិនមានទិន្នន័យទេ');
               return;
             }
+            const headerCols = parseCsvLine(lines[0]).map((h) => h.trim());
+            const isKhmerCsv = headerCols.includes('ឈ្មោះគ្រឿងបន្លាស់') || headerCols.includes('លេខសម្គាល់');
+            const resolveCategory = (val) => {
+              const v = (val || '').trim();
+              const byId = CATEGORIES.find((c) => c.id === v);
+              if (byId) return byId.id;
+              const byLabel = CATEGORIES.find((c) => c.label === v);
+              return byLabel ? byLabel.id : 'other';
+            };
+            const resolveTier = (val) => {
+              const v = (val || '').trim();
+              if (TIER_LABELS[v]) return v;
+              const entry = Object.entries(TIER_LABELS).find(([, info]) => info.text === v);
+              return entry ? entry[0] : 'standard';
+            };
+            const rate = settings.exchangeRate || 4000;
             let updatedCount = 0;
             for (let i = 1; i < lines.length; i++) {
               const cols = parseCsvLine(lines[i]);
               if (cols.length < 10) continue;
-              const [id, nameKm, nameEn, partCode, brand, category, tier, minUsd, avgUsd, maxUsd, , modelsStr] = cols;
-              const existingIdx = parts.findIndex((p) => p.id === id);
-              const modelsArr = (modelsStr || '').split(';').map((m) => m.trim()).filter(Boolean);
-              const obj = {
-                id: id || ('p_' + Date.now() + '_' + i),
-                nameKm: nameKm || 'គ្រឿងបន្លាស់',
-                nameEn: nameEn || '',
-                partCode: partCode || generateAutoPartCode(),
-                brand: brand || 'ទូទៅ',
-                category: category || 'other',
-                tier: tier || 'standard',
-                priceMinUsd: Number(minUsd) || 0,
-                priceAvgUsd: Number(avgUsd) || 0,
-                priceMaxUsd: Number(maxUsd) || 0,
-                wholesaleUsd: Number(minUsd) || 0,
-                models: modelsArr.length ? modelsArr : ['ទូទៅ'],
-                notesKm: existingIdx !== -1 ? (parts[existingIdx].notesKm || '') : ''
-              };
+              let obj;
+              let existingIdx = -1;
+              if (isKhmerCsv) {
+                const [, id, nameKm, partCode, brand, catStr, tierStr, unit, retailKhr, wholesaleKhr, serviceKhr, retailUsd, wholesaleUsd, serviceUsd, modelsStr, notesKm] = cols;
+                existingIdx = parts.findIndex((p) => p.id === id);
+                const modelsArr = (modelsStr || '').split(';').map((m) => m.trim()).filter(Boolean);
+                const rUsd = Number(retailUsd) || (Number(retailKhr) ? Number(retailKhr) / rate : 0);
+                const wUsd = Number(wholesaleUsd) || (Number(wholesaleKhr) ? Number(wholesaleKhr) / rate : rUsd * 0.85);
+                const sUsd = Number(serviceUsd) || (Number(serviceKhr) ? Number(serviceKhr) / rate : 1.0);
+                obj = {
+                  id: id || ('p_' + Date.now() + '_' + i),
+                  nameKm: nameKm || 'គ្រឿងបន្លាស់',
+                  nameEn: existingIdx !== -1 ? (parts[existingIdx].nameEn || '') : '',
+                  partCode: partCode || generateAutoPartCode(),
+                  brand: brand || 'ទូទៅ',
+                  category: resolveCategory(catStr),
+                  tier: resolveTier(tierStr),
+                  unit: unit || 'ឯកតា',
+                  priceMinUsd: wUsd,
+                  wholesaleUsd: wUsd,
+                  priceAvgUsd: rUsd,
+                  priceMaxUsd: rUsd,
+                  serviceUsd: sUsd,
+                  models: modelsArr.length ? modelsArr : ['ទូទៅ / គ្រប់ម៉ូដែល'],
+                  notesKm: notesKm || (existingIdx !== -1 ? (parts[existingIdx].notesKm || '') : '')
+                };
+              } else {
+                const [id, nameKm, nameEn, partCode, brand, category, tier, minUsd, avgUsd, maxUsd, , modelsStr] = cols;
+                existingIdx = parts.findIndex((p) => p.id === id);
+                const modelsArr = (modelsStr || '').split(';').map((m) => m.trim()).filter(Boolean);
+                obj = {
+                  id: id || ('p_' + Date.now() + '_' + i),
+                  nameKm: nameKm || 'គ្រឿងបន្លាស់',
+                  nameEn: nameEn || '',
+                  partCode: partCode || generateAutoPartCode(),
+                  brand: brand || 'ទូទៅ',
+                  category: resolveCategory(category),
+                  tier: resolveTier(tier),
+                  priceMinUsd: Number(minUsd) || 0,
+                  priceAvgUsd: Number(avgUsd) || 0,
+                  priceMaxUsd: Number(maxUsd) || 0,
+                  wholesaleUsd: Number(minUsd) || 0,
+                  models: modelsArr.length ? modelsArr : ['ទូទៅ / គ្រប់ម៉ូដែល'],
+                  notesKm: existingIdx !== -1 ? (parts[existingIdx].notesKm || '') : ''
+                };
+              }
               if (existingIdx !== -1) {
                 parts[existingIdx] = { ...parts[existingIdx], ...obj };
               } else {
