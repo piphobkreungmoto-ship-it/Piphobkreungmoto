@@ -159,17 +159,44 @@
           <!-- Model Select -->
           <div class="flex items-center gap-1.5">
             <label for="modelFilter" class="text-xs font-medium text-slate-500">ម៉ូដែល:</label>
-            <select id="modelFilter" class="text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500">
+            <select id="modelFilter" class="text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-amber-500 max-w-[230px]">
               <option value="all">គ្រប់ម៉ូដែល</option>
-              <option value="Honda Dream 125">Honda Dream 125</option>
-              <option value="Honda Wave 110/125">Honda Wave 110/125</option>
-              <option value="Honda Click 125i/160">Honda Click 125i/160</option>
-              <option value="Honda Scoopy i">Honda Scoopy i</option>
-              <option value="Honda PCX 125/160">Honda PCX 125/160</option>
-              <option value="Yamaha Exciter 150/155">Yamaha Exciter 150/155</option>
-              <option value="Suzuki Smash 115">Suzuki Smash 115</option>
+              <optgroup label="ម៉ូតូប្រភេទចង្កឹះលេខ">
+                <option value="ហុងដា ឌ្រីម ១២៥">ហុងដា ឌ្រីម ១២៥ (អាសង់)</option>
+                <option value="ហុងដា វ៉េវ ១១០/១២៥">ហុងដា វ៉េវ ១១០/១២៥</option>
+                <option value="ហុងដា គុប">ហុងដា គុប</option>
+                <option value="ហុងដា វីនណឺ ១៥០ / វីនណឺ អិច">ហុងដា វីនណឺ ១៥០ / វីនណឺ អិច</option>
+                <option value="ហុងដា អិមអេសអិច ១២៥ / ក្រុម">ហុងដា អិមអេសអិច ១២៥ / ក្រុម</option>
+                <option value="ស៊ូស៊ូគី ស្មាស ១១៥">ស៊ូស៊ូគី ស្មាស ១១៥</option>
+                <option value="ស៊ូស៊ូគី វីវ៉ា">ស៊ូស៊ូគី វីវ៉ា</option>
+                <option value="ស៊ូស៊ូគី រ៉ៃដឺ ១៥០">ស៊ូស៊ូគី រ៉ៃដឺ ១៥០</option>
+                <option value="យ៉ាម៉ាហា ស៊ីរៀស / ហ្វីន">យ៉ាម៉ាហា ស៊ីរៀស / ហ្វីន</option>
+                <option value="យ៉ាម៉ាហា អ៊ិចសាយធ័រ ១៥០/១៥៥">យ៉ាម៉ាហា អ៊ិចសាយធ័រ ១៥០/១៥៥</option>
+              </optgroup>
+              <optgroup label="ម៉ូតូប្រភេទអូតូ">
+                <option value="ហុងដា ស្គូពី">ហុងដា ស្គូពី</option>
+                <option value="ហុងដា ឃ្លីក ១២៥/១៦០">ហុងដា ឃ្លីក ១២៥/១៦០</option>
+                <option value="ហុងដា ប៊ីត">ហុងដា ប៊ីត</option>
+                <option value="ហុងដា ម៉ូហ្វ / ស៊ូមើអិច">ហុងដា ម៉ូហ្វ / ស៊ូមើអិច</option>
+                <option value="ហុងដា លីដ ១២៥ / ជីអរណូ">ហុងដា លីដ ១២៥ / ជីអរណូ</option>
+                <option value="ហុងដា ភីស៊ីអិច ១២៥/១៦០">ហុងដា ភីស៊ីអិច ១២៥/១៦០</option>
+                <option value="ហុងដា អេឌីវី ១៥០/១៦០">ហុងដា អេឌីវី ១៥០/១៦០</option>
+                <option value="ហុងដា អាយខុន / អ៊ែរប្លេដ">ហុងដា អាយខុន / អ៊ែរប្លេដ</option>
+                <option value="ស៊ូស៊ូគី ឡេត / ណិច">ស៊ូស៊ូគី ឡេត / ណិច</option>
+                <option value="ស៊ូស៊ូគី អាដ្រេស / ស្កាយដ្រាយ">ស៊ូស៊ូគី អាដ្រេស / ស្កាយដ្រាយ</option>
+                <option value="យ៉ាម៉ាហា ហ្វីណូ / មីអូ / ឃ្យូប៊ិច">យ៉ាម៉ាហា ហ្វីណូ / មីអូ / ឃ្យូប៊ិច</option>
+                <option value="យ៉ាម៉ាហា ហ្សានុស / ហ្គ្រេនដ៍ / ហ្វាហ្ស៊ីអូ">យ៉ាម៉ាហា ហ្សានុស / ហ្គ្រេនដ៍ / ហ្វាហ្ស៊ីអូ</option>
+                <option value="យ៉ាម៉ាហា អិនម៉ាក់ / អ៊ែរ៉ុក ១៥៥">យ៉ាម៉ាហា អិនម៉ាក់ / អ៊ែរ៉ុក ១៥៥</option>
+                <option value="វេស្ប៉ា / ជីភីអិច">វេស្ប៉ា / ជីភីអិច</option>
+              </optgroup>
+              <optgroup label="ទូទៅ">
+                <option value="ទូទៅ / គ្រប់ម៉ូដែល">ទូទៅ / គ្រប់ម៉ូដែល</option>
+                <option value="ទូទៅ / ចង្កឹះលេខ">ទូទៅ / ចង្កឹះលេខ</option>
+                <option value="ទូទៅ / អូតូ">ទូទៅ / អូតូ</option>
+              </optgroup>
             </select>
           </div>
+
 
           <!-- Quality Tier Select -->
           <div class="flex items-center gap-1.5">
@@ -183,6 +210,9 @@
               <option value="japan">ជប៉ុន</option>
               <option value="vietnam">វៀតណាម</option>
               <option value="thai">ថៃ</option>
+              <option value="malaysia">ម៉ាឡេសុី</option>
+              <option value="indonesia">ឥណ្ឌូនេសុី</option>
+              <option value="arab">អារ៉ាប់</option>
               <option value="standard">ធម្មតា</option>
               <option value="other">ផ្សេងៗ</option>
             </select>
@@ -299,8 +329,12 @@
           <input id="customerNameInput" type="text" placeholder="ឧ. អតិថិជនទូទៅ / Dream 125" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
         </div>
         <div>
-          <label for="laborFeeInput" class="block text-xs font-medium text-slate-600 mb-1">ថ្លៃឈ្នួលជាង (USD):</label>
-          <input id="laborFeeInput" type="number" min="0" step="0.5" value="0" class="w-full text-right px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <label for="staffNameInput" class="block text-xs font-medium text-slate-600 mb-1">បុគ្គលិក:</label>
+          <input id="staffNameInput" type="text" placeholder="ឈ្មោះបុគ្គលិក / ជាង" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+        <div class="sm:col-span-2">
+          <label for="laborFeeInput" class="block text-xs font-medium text-slate-600 mb-1">ថ្លៃឈ្នួលជាង (៛):</label>
+          <input id="laborFeeInput" type="number" min="0" step="500" value="0" class="w-full text-right px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500" />
         </div>
       </div>
 
@@ -395,12 +429,16 @@
             <select id="formCategory" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
               <option value="brake">ប្រព័ន្ធហ្វ្រាំង</option>
               <option value="electrical">ប្រព័ន្ធភ្លើង</option>
+              <option value="ignition">ប្រព័ន្ធចំហេះ</option>
+              <option value="air">ប្រព័ន្ធខ្យល់</option>
               <option value="battery">អាគុយ</option>
-              <option value="tire">កង់និងពោះវៀន</option>
+              <option value="tire">កង់•ពោះវៀន•ខ្នង•កាំ</option>
               <option value="decoration">គ្រឿងតុបតែង</option>
               <option value="engine">តួម៉ាសុីន</option>
+              <option value="chassis">តួគ្រោង•សាក់សុី</option>
+              <option value="auto">គ្រឿងអូតូ</option>
               <option value="oil">ប្រេងម៉ាសុីន</option>
-              <option value="bolts">ខ្ចៅនិងវីស</option>
+              <option value="bolts">ខ្ចៅខ្យង•វីស</option>
               <option value="seal">ហ្វើត</option>
               <option value="other">ផ្សេងៗ</option>
             </select>
@@ -415,6 +453,9 @@
               <option value="japan">ជប៉ុន</option>
               <option value="vietnam">វៀតណាម</option>
               <option value="thai">ថៃ</option>
+              <option value="malaysia">ម៉ាឡេសុី</option>
+              <option value="indonesia">ឥណ្ឌូនេសុី</option>
+              <option value="arab">អារ៉ាប់</option>
               <option value="standard">ធម្មតា</option>
               <option value="other">ផ្សេងៗ</option>
             </select>
@@ -558,10 +599,12 @@
             <div>
               <p>លេខវិក្កយបត្រ: <strong id="receiptNo" class="text-slate-900">#INV-0001</strong></p>
               <p>អតិថិជន: <strong id="receiptCustomer" class="text-slate-900">អតិថិជនទូទៅ</strong></p>
+              <p>បុគ្គលិក: <strong id="receiptStaff" class="text-slate-900">-</strong></p>
             </div>
             <div class="text-right">
               <p>កាលបរិច្ឆេទ:</p>
               <p id="receiptDate" class="font-medium text-slate-900">-</p>
+              <p id="receiptTime" class="text-[11px] font-medium text-slate-700">-</p>
             </div>
           </div>
 
@@ -743,27 +786,73 @@
       // ដាក់ Link Google Apps Script Web App របស់អ្នកនៅទីនេះ ប្រសិនបើចង់ឲ្យបុគ្គលិកបើកមកស្គាល់ Sheet ដោយស្វ័យប្រវត្តិ
       const DEFAULT_SHEET_API_URL = '';
 
-      const STANDARD_MODELS = [
-        'Honda Dream 125',
-        'Honda Wave 110/125',
-        'Honda Click 125i/160',
-        'Honda Scoopy i',
-        'Honda PCX 125/160',
-        'Yamaha Exciter 150/155',
-        'Suzuki Smash 115',
-        'ទូទៅ / គ្រប់ម៉ូដែល'
+      const MODEL_ALIASES = {
+        'ហុងដា ឌ្រីម ១២៥': 'ហុងដា ឌ្រីម ១២៥',
+        'ហុងដា វ៉េវ ១១០/១២៥': 'ហុងដា វ៉េវ ១១០/១២៥',
+        'ហុងដា ឃ្លីក ១២៥/១៦០': 'ហុងដា ឃ្លីក ១២៥/១៦០',
+        'ហុងដា ស្គូពី': 'ហុងដា ស្គូពី',
+        'ហុងដា ភីស៊ីអិច ១២៥/១៦០': 'ហុងដា ភីស៊ីអិច ១២៥/១៦០',
+        'យ៉ាម៉ាហា អ៊ិចសាយធ័រ ១៥០/១៥៥': 'យ៉ាម៉ាហា អ៊ិចសាយធ័រ ១៥០/១៥៥',
+        'ស៊ូស៊ូគី ស្មាស ១១៥': 'ស៊ូស៊ូគី ស្មាស ១១៥'
+      };
+
+      const MODEL_GROUPS = [
+        {
+          label: 'ម៉ូតូប្រភេទចង្កឹះលេខ',
+          models: [
+            'ហុងដា ឌ្រីម ១២៥',
+            'ហុងដា វ៉េវ ១១០/១២៥',
+            'ហុងដា គុប',
+            'ហុងដា វីនណឺ ១៥០ / វីនណឺ អិច',
+            'ហុងដា អិមអេសអិច ១២៥ / ក្រុម',
+            'ស៊ូស៊ូគី ស្មាស ១១៥',
+            'ស៊ូស៊ូគី វីវ៉ា',
+            'ស៊ូស៊ូគី រ៉ៃដឺ ១៥០',
+            'យ៉ាម៉ាហា ស៊ីរៀស / ហ្វីន',
+            'យ៉ាម៉ាហា អ៊ិចសាយធ័រ ១៥០/១៥៥'
+          ]
+        },
+        {
+          label: 'ម៉ូតូប្រភេទអូតូ',
+          models: [
+            'ហុងដា ស្គូពី',
+            'ហុងដា ឃ្លីក ១២៥/១៦០',
+            'ហុងដា ប៊ីត',
+            'ហុងដា ម៉ូហ្វ / ស៊ូមើអិច',
+            'ហុងដា លីដ ១២៥ / ជីអរណូ',
+            'ហុងដា ភីស៊ីអិច ១២៥/១៦០',
+            'ហុងដា អេឌីវី ១៥០/១៦០',
+            'ហុងដា អាយខុន / អ៊ែរប្លេដ',
+            'ស៊ូស៊ូគី ឡេត / ណិច',
+            'ស៊ូស៊ូគី អាដ្រេស / ស្កាយដ្រាយ',
+            'យ៉ាម៉ាហា ហ្វីណូ / មីអូ / ឃ្យូប៊ិច',
+            'យ៉ាម៉ាហា ហ្សានុស / ហ្គ្រេនដ៍ / ហ្វាហ្ស៊ីអូ',
+            'យ៉ាម៉ាហា អិនម៉ាក់ / អ៊ែរ៉ុក ១៥៥',
+            'វេស្ប៉ា / ជីភីអិច'
+          ]
+        },
+        {
+          label: 'ទូទៅ',
+          models: ['ទូទៅ / គ្រប់ម៉ូដែល', 'ទូទៅ / ចង្កឹះលេខ', 'ទូទៅ / អូតូ']
+        }
       ];
+
+      const STANDARD_MODELS = MODEL_GROUPS.flatMap((g) => g.models);
 
       const CATEGORIES = [
         { id: 'all', label: 'ទាំងអស់', icon: 'layout-grid' },
         { id: 'brake', label: 'ប្រព័ន្ធហ្វ្រាំង', icon: 'disc' },
         { id: 'electrical', label: 'ប្រព័ន្ធភ្លើង', icon: 'zap' },
+        { id: 'ignition', label: 'ប្រព័ន្ធចំហេះ', icon: 'flame' },
+        { id: 'air', label: 'ប្រព័ន្ធខ្យល់', icon: 'wind' },
         { id: 'battery', label: 'អាគុយ', icon: 'battery-charging' },
-        { id: 'tire', label: 'កង់និងពោះវៀន', icon: 'circle-dot' },
+        { id: 'tire', label: 'កង់•ពោះវៀន•ខ្នង•កាំ', icon: 'circle-dot' },
         { id: 'decoration', label: 'គ្រឿងតុបតែង', icon: 'sparkles' },
         { id: 'engine', label: 'តួម៉ាសុីន', icon: 'cog' },
+        { id: 'chassis', label: 'តួគ្រោង•សាក់សុី', icon: 'layers' },
+        { id: 'auto', label: 'គ្រឿងអូតូ', icon: 'gauge' },
         { id: 'oil', label: 'ប្រេងម៉ាសុីន', icon: 'droplets' },
-        { id: 'bolts', label: 'ខ្ចៅនិងវីស', icon: 'wrench' },
+        { id: 'bolts', label: 'ខ្ចៅខ្យង•វីស', icon: 'wrench' },
         { id: 'seal', label: 'ហ្វើត', icon: 'shield' },
         { id: 'other', label: 'ផ្សេងៗ', icon: 'package' }
       ];
@@ -776,6 +865,9 @@
         japan: { text: 'ជប៉ុន', cls: 'bg-purple-50 text-purple-700 border-purple-200' },
         vietnam: { text: 'វៀតណាម', cls: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
         thai: { text: 'ថៃ', cls: 'bg-sky-50 text-sky-700 border-sky-200' },
+        malaysia: { text: 'ម៉ាឡេសុី', cls: 'bg-blue-50 text-blue-700 border-blue-200' },
+        indonesia: { text: 'ឥណ្ឌូនេសុី', cls: 'bg-orange-50 text-orange-700 border-orange-200' },
+        arab: { text: 'អារ៉ាប់', cls: 'bg-lime-50 text-lime-700 border-lime-200' },
         standard: { text: 'ធម្មតា', cls: 'bg-slate-100 text-slate-700 border-slate-200' },
         other: { text: 'ផ្សេងៗ', cls: 'bg-amber-50 text-amber-700 border-amber-200' }
       };
@@ -789,7 +881,7 @@
           category: 'oil',
           unit: 'កំប៉ុង',
           brand: 'Honda Genuine (NCX)',
-          models: ['Honda Dream 125', 'Honda Wave 110/125'],
+          models: ['ហុងដា ឌ្រីម ១២៥', 'ហុងដា វ៉េវ ១១០/១២៥'],
           tier: 'genuine',
           priceMinUsd: 4.5,
           priceAvgUsd: 5.0,
@@ -804,7 +896,7 @@
           category: 'oil',
           unit: 'កំប៉ុង',
           brand: 'Honda Genuine (NCX)',
-          models: ['Honda Click 125i/160', 'Honda Scoopy i', 'Honda PCX 125/160'],
+          models: ['ហុងដា ឃ្លីក ១២៥/១៦០', 'ហុងដា ស្គូពី', 'ហុងដា ភីស៊ីអិច ១២៥/១៦០'],
           tier: 'genuine',
           priceMinUsd: 5.0,
           priceAvgUsd: 5.5,
@@ -819,7 +911,7 @@
           category: 'oil',
           unit: 'កំប៉ុង',
           brand: 'Honda Genuine (NCX)',
-          models: ['Honda Click 125i/160', 'Honda Scoopy i', 'Honda PCX 125/160'],
+          models: ['ហុងដា ឃ្លីក ១២៥/១៦០', 'ហុងដា ស្គូពី', 'ហុងដា ភីស៊ីអិច ១២៥/១៦០'],
           tier: 'genuine',
           priceMinUsd: 1.5,
           priceAvgUsd: 2.0,
@@ -834,7 +926,7 @@
           category: 'oil',
           unit: 'កំប៉ុង',
           brand: 'Honda Genuine (NCX)',
-          models: ['Honda Click 125i/160', 'Honda PCX 125/160', 'Yamaha Exciter 150/155'],
+          models: ['ហុងដា ឃ្លីក ១២៥/១៦០', 'ហុងដា ភីស៊ីអិច ១២៥/១៦០', 'យ៉ាម៉ាហា អ៊ិចសាយធ័រ ១៥០/១៥៥'],
           tier: 'genuine',
           priceMinUsd: 3.5,
           priceAvgUsd: 4.5,
@@ -848,7 +940,7 @@
           partCode: 'IRC-NR73-709017',
           category: 'tire',
           brand: 'IRC Thailand',
-          models: ['Honda Dream 125', 'Honda Wave 110/125', 'Suzuki Smash 115'],
+          models: ['ហុងដា ឌ្រីម ១២៥', 'ហុងដា វ៉េវ ១១០/១២៥', 'ស៊ូស៊ូគី ស្មាស ១១៥'],
           tier: 'thai',
           priceMinUsd: 11.0,
           priceAvgUsd: 13.0,
@@ -862,7 +954,7 @@
           partCode: 'IRC-NR73-809017',
           category: 'tire',
           brand: 'IRC Thailand',
-          models: ['Honda Dream 125', 'Honda Wave 110/125', 'Suzuki Smash 115'],
+          models: ['ហុងដា ឌ្រីម ១២៥', 'ហុងដា វ៉េវ ១១០/១២៥', 'ស៊ូស៊ូគី ស្មាស ១១៥'],
           tier: 'thai',
           priceMinUsd: 13.5,
           priceAvgUsd: 15.5,
@@ -876,7 +968,7 @@
           partCode: 'IRC-SCT-909014',
           category: 'tire',
           brand: 'IRC Thailand',
-          models: ['Honda Click 125i/160', 'Honda Scoopy i'],
+          models: ['ហុងដា ឃ្លីក ១២៥/១៦០', 'ហុងដា ស្គូពី'],
           tier: 'thai',
           priceMinUsd: 16.0,
           priceAvgUsd: 19.0,
@@ -890,7 +982,7 @@
           partCode: 'TUBE-250-17',
           category: 'tire',
           brand: 'Vee Rubber / IRC',
-          models: ['Honda Dream 125', 'Honda Wave 110/125', 'Suzuki Smash 115'],
+          models: ['ហុងដា ឌ្រីម ១២៥', 'ហុងដា វ៉េវ ១១០/១២៥', 'ស៊ូស៊ូគី ស្មាស ១១៥'],
           tier: 'standard',
           priceMinUsd: 2.5,
           priceAvgUsd: 3.5,
@@ -904,7 +996,7 @@
           partCode: '06430-KPH-900',
           category: 'brake',
           brand: 'Honda Genuine (NCX)',
-          models: ['Honda Dream 125', 'Honda Wave 110/125', 'Honda Scoopy i'],
+          models: ['ហុងដា ឌ្រីម ១២៥', 'ហុងដា វ៉េវ ១១០/១២៥', 'ហុងដា ស្គូពី'],
           tier: 'genuine',
           priceMinUsd: 4.5,
           priceAvgUsd: 6.0,
@@ -918,7 +1010,7 @@
           partCode: '06455-KVB-T01',
           category: 'brake',
           brand: 'Honda Genuine / Nissin',
-          models: ['Honda Click 125i/160', 'Honda Wave 110/125', 'Honda PCX 125/160'],
+          models: ['ហុងដា ឃ្លីក ១២៥/១៦០', 'ហុងដា វ៉េវ ១១០/១២៥', 'ហុងដា ភីស៊ីអិច ១២៥/១៦០'],
           tier: 'genuine',
           priceMinUsd: 6.0,
           priceAvgUsd: 8.5,
@@ -932,7 +1024,7 @@
           partCode: '2ND-F5805-00',
           category: 'brake',
           brand: 'Yamaha Genuine',
-          models: ['Yamaha Exciter 150/155'],
+          models: ['យ៉ាម៉ាហា អ៊ិចសាយធ័រ ១៥០/១៥៥'],
           tier: 'genuine',
           priceMinUsd: 6.5,
           priceAvgUsd: 8.5,
@@ -947,7 +1039,7 @@
           category: 'other',
           unit: 'ឈុត',
           brand: 'Honda Genuine (NCX)',
-          models: ['Honda Dream 125', 'Honda Wave 110/125'],
+          models: ['ហុងដា ឌ្រីម ១២៥', 'ហុងដា វ៉េវ ១១០/១២៥'],
           tier: 'genuine',
           priceMinUsd: 13.0,
           priceAvgUsd: 16.0,
@@ -961,7 +1053,7 @@
           partCode: 'DID-420-106L',
           category: 'other',
           brand: 'DID Japan',
-          models: ['Honda Dream 125', 'Honda Wave 110/125', 'Suzuki Smash 115'],
+          models: ['ហុងដា ឌ្រីម ១២៥', 'ហុងដា វ៉េវ ១១០/១២៥', 'ស៊ូស៊ូគី ស្មាស ១១៥'],
           tier: 'thai',
           priceMinUsd: 9.0,
           priceAvgUsd: 12.0,
@@ -976,7 +1068,7 @@
           category: 'other',
           unit: 'ខ្សែ',
           brand: 'Honda Genuine / Bando',
-          models: ['Honda Click 125i/160', 'Honda PCX 125/160'],
+          models: ['ហុងដា ឃ្លីក ១២៥/១៦០', 'ហុងដា ភីស៊ីអិច ១២៥/១៦០'],
           tier: 'genuine',
           priceMinUsd: 15.0,
           priceAvgUsd: 18.5,
@@ -991,7 +1083,7 @@
           category: 'other',
           unit: 'ខ្សែ',
           brand: 'Honda Genuine (NCX)',
-          models: ['Honda Scoopy i'],
+          models: ['ហុងដា ស្គូពី'],
           tier: 'genuine',
           priceMinUsd: 12.5,
           priceAvgUsd: 15.0,
@@ -1006,7 +1098,7 @@
           category: 'battery',
           unit: 'ប្រអប់',
           brand: 'GS Battery',
-          models: ['Honda Dream 125', 'Honda Wave 110/125', 'Honda Scoopy i', 'Suzuki Smash 115'],
+          models: ['ហុងដា ឌ្រីម ១២៥', 'ហុងដា វ៉េវ ១១០/១២៥', 'ហុងដា ស្គូពី', 'ស៊ូស៊ូគី ស្មាស ១១៥'],
           tier: 'thai',
           priceMinUsd: 13.0,
           priceAvgUsd: 16.0,
@@ -1021,7 +1113,7 @@
           category: 'battery',
           unit: 'ប្រអប់',
           brand: 'GS Battery',
-          models: ['Honda Click 125i/160', 'Honda PCX 125/160', 'Yamaha Exciter 150/155'],
+          models: ['ហុងដា ឃ្លីក ១២៥/១៦០', 'ហុងដា ភីស៊ីអិច ១២៥/១៦០', 'យ៉ាម៉ាហា អ៊ិចសាយធ័រ ១៥០/១៥៥'],
           tier: 'thai',
           priceMinUsd: 18.0,
           priceAvgUsd: 22.0,
@@ -1035,7 +1127,7 @@
           partCode: 'NGK-CPR6EA-9',
           category: 'electrical',
           brand: 'NGK Japan',
-          models: ['Honda Dream 125', 'Honda Wave 110/125', 'Honda Click 125i/160'],
+          models: ['ហុងដា ឌ្រីម ១២៥', 'ហុងដា វ៉េវ ១១០/១២៥', 'ហុងដា ឃ្លីក ១២៥/១៦០'],
           tier: 'thai',
           priceMinUsd: 2.5,
           priceAvgUsd: 3.5,
@@ -1049,7 +1141,7 @@
           partCode: 'LED-H4-12V',
           category: 'electrical',
           brand: 'Philips / Osram',
-          models: ['Honda Dream 125', 'Honda Wave 110/125', 'Yamaha Exciter 150/155'],
+          models: ['ហុងដា ឌ្រីម ១២៥', 'ហុងដា វ៉េវ ១១០/១២៥', 'យ៉ាម៉ាហា អ៊ិចសាយធ័រ ១៥០/១៥៥'],
           tier: 'thai',
           priceMinUsd: 6.0,
           priceAvgUsd: 8.5,
@@ -1063,7 +1155,7 @@
           partCode: '17210-KPH-900',
           category: 'engine',
           brand: 'Honda Genuine (NCX)',
-          models: ['Honda Dream 125', 'Honda Wave 110/125'],
+          models: ['ហុងដា ឌ្រីម ១២៥', 'ហុងដា វ៉េវ ១១០/១២៥'],
           tier: 'genuine',
           priceMinUsd: 4.0,
           priceAvgUsd: 5.5,
@@ -1077,7 +1169,7 @@
           partCode: '17210-KZR-600',
           category: 'engine',
           brand: 'Honda Genuine (NCX)',
-          models: ['Honda Click 125i/160', 'Honda PCX 125/160'],
+          models: ['ហុងដា ឃ្លីក ១២៥/១៦០', 'ហុងដា ភីស៊ីអិច ១២៥/១៦០'],
           tier: 'genuine',
           priceMinUsd: 5.5,
           priceAvgUsd: 7.0,
@@ -1091,7 +1183,7 @@
           partCode: '22123-KWN-900',
           category: 'engine',
           brand: 'Honda Genuine (NCX)',
-          models: ['Honda Click 125i/160', 'Honda Scoopy i', 'Honda PCX 125/160'],
+          models: ['ហុងដា ឃ្លីក ១២៥/១៦០', 'ហុងដា ស្គូពី', 'ហុងដា ភីស៊ីអិច ១២៥/១៦០'],
           tier: 'genuine',
           priceMinUsd: 6.0,
           priceAvgUsd: 8.0,
@@ -1106,7 +1198,7 @@
           category: 'engine',
           unit: 'ខ្សែ',
           brand: 'Thailand OEM',
-          models: ['Honda Dream 125', 'Honda Wave 110/125', 'Suzuki Smash 115'],
+          models: ['ហុងដា ឌ្រីម ១២៥', 'ហុងដា វ៉េវ ១១០/១២៥', 'ស៊ូស៊ូគី ស្មាស ១១៥'],
           tier: 'standard',
           priceMinUsd: 3.0,
           priceAvgUsd: 4.0,
@@ -1590,13 +1682,22 @@
       function renderModelCheckboxes(selectedModels = []) {
         const container = document.getElementById('formModelsCheckboxes');
         const selectedSet = new Set(selectedModels);
-        container.innerHTML = STANDARD_MODELS.map((m) => {
-          const checked = selectedSet.has(m);
+        container.innerHTML = MODEL_GROUPS.map((group) => {
+          const itemsHtml = group.models.map((m) => {
+            const checked = selectedSet.has(m);
+            const escapedVal = m.replace(/"/g, '&quot;');
+            return `
+              <label class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-white border ${checked ? 'border-amber-400 bg-amber-50/40' : 'border-slate-200'} hover:border-amber-400 cursor-pointer text-xs text-slate-700 select-none transition">
+                <input type="checkbox" value="${escapedVal}" class="model-checkbox accent-amber-500 w-4 h-4 rounded" ${checked ? 'checked' : ''} />
+                <span class="truncate font-medium">${m}</span>
+              </label>
+            `;
+          }).join('');
           return `
-            <label class="flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-white border ${checked ? 'border-amber-400 bg-amber-50/40' : 'border-slate-200'} hover:border-amber-400 cursor-pointer text-xs text-slate-700 select-none transition">
-              <input type="checkbox" value="${m}" class="model-checkbox accent-amber-500 w-4 h-4 rounded" ${checked ? 'checked' : ''} />
-              <span class="truncate font-medium">${m}</span>
-            </label>
+            <div class="col-span-full pt-1.5 first:pt-0">
+              <div class="text-[11px] font-bold text-slate-500 mb-1">${group.label}</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">${itemsHtml}</div>
+            </div>
           `;
         }).join('');
       }
@@ -1715,18 +1816,23 @@
         }
         const now = new Date();
         const invNum = 'INV-' + String(now.getTime()).slice(-6);
-        const dateStr = now.toLocaleString('km-KH', {
+        const dateOnlyStr = now.toLocaleDateString('km-KH', {
           year: 'numeric',
           month: '2-digit',
-          day: '2-digit',
+          day: '2-digit'
+        });
+        const timeOnlyStr = now.toLocaleTimeString('km-KH', {
           hour: '2-digit',
           minute: '2-digit'
         });
         const customerVal = (document.getElementById('customerNameInput').value || '').trim() || 'អតិថិជនទូទៅ';
+        const staffVal = (document.getElementById('staffNameInput').value || '').trim() || '-';
 
         document.getElementById('receiptNo').textContent = '#' + invNum;
-        document.getElementById('receiptDate').textContent = dateStr;
+        document.getElementById('receiptDate').textContent = dateOnlyStr;
+        document.getElementById('receiptTime').textContent = timeOnlyStr;
         document.getElementById('receiptCustomer').textContent = customerVal;
+        document.getElementById('receiptStaff').textContent = staffVal;
         document.getElementById('receiptRate').textContent = settings.exchangeRate.toLocaleString('en-US');
 
         let partsSubtotal = 0;
@@ -2129,8 +2235,18 @@
           }
         });
 
+        const staffNameInputEl = document.getElementById('staffNameInput');
+        try {
+          const savedStaff = localStorage.getItem('motoparts_kh_staff_v1');
+          if (savedStaff) staffNameInputEl.value = savedStaff;
+        } catch (e) {}
+        staffNameInputEl.addEventListener('input', (e) => {
+          try { localStorage.setItem('motoparts_kh_staff_v1', e.target.value); } catch (err) {}
+        });
+
         document.getElementById('laborFeeInput').addEventListener('input', (e) => {
-          laborFeeUsd = Math.max(0, Number(e.target.value) || 0);
+          const khrVal = Math.max(0, Number(e.target.value) || 0);
+          laborFeeUsd = khrVal / (settings.exchangeRate || 4000);
           renderEstimate();
         });
 
@@ -2352,6 +2468,8 @@
             return;
           }
           if (rate >= 1000) settings.exchangeRate = rate;
+          const laborKhrVal = Math.max(0, Number(document.getElementById('laborFeeInput').value) || 0);
+          laborFeeUsd = laborKhrVal / (settings.exchangeRate || 4000);
           settings.sheetApiUrl = urlInput;
           saveSettings();
           updateCurrencyButtons();
