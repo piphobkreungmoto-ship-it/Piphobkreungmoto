@@ -353,12 +353,17 @@
           <input id="customerNameInput" type="text" placeholder="ឧ. អតិថិជនទូទៅ / Dream 125" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
         </div>
         <div>
-          <label for="staffNameInput" class="block text-xs font-medium text-slate-600 mb-1">បុគ្គលិក:</label>
-          <input id="staffNameInput" type="text" placeholder="ឈ្មោះបុគ្គលិក / ជាង" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <label for="staffNameInput" class="block text-xs font-medium text-slate-600 mb-1">អ្នកគិតលុយ:</label>
+          <input id="staffNameInput" type="text" placeholder="ឈ្មោះអ្នកគិតលុយ" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
         </div>
-        <div class="sm:col-span-2">
+        <div>
           <label for="laborFeeInput" class="block text-xs font-medium text-slate-600 mb-1">ថ្លៃឈ្នួលជាង (៛):</label>
-          <input id="laborFeeInput" type="number" min="0" step="500" value="0" class="w-full text-right px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <input id="laborFeeInput" type="number" step="100" min="0" placeholder="0" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+        </div>
+        <div>
+          <label for="receivedKhrInput" class="block text-xs font-medium text-slate-600 mb-1">ប្រាក់ទទួល (៛):</label>
+          <input id="receivedKhrInput" type="number" step="100" min="0" placeholder="0" class="w-full px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <p id="receivedKhrWarning" class="hidden text-[11px] font-semibold text-rose-600 mt-1">ប្រាក់ទទួលមិនគ្រប់គ្រាន់ សូមពិនិត្យឡើងវិញ</p>
         </div>
       </div>
 
@@ -523,7 +528,7 @@
           <label for="formImageFile" class="block text-xs font-medium text-slate-700 mb-1">រូបភាពគ្រឿងបន្លាស់ (ជ្រើសរើសពីទូរស័ព្ទ/កុំព្យូទ័រ)</label>
           <div class="flex items-center gap-3">
             <div id="formImagePreviewBox" class="hidden relative w-20 h-20 rounded-xl overflow-hidden border border-slate-200 bg-slate-50 shrink-0">
-              <img id="formImagePreview" src="" alt="រូបភាពគ្រឿងបន្លាស់" class="w-full h-full object-cover" />
+              <img id="formImagePreview" src="" alt="រូបភាពគ្រឿងបន្លាស់" referrerpolicy="no-referrer" class="w-full h-full object-cover" />
               <button id="clearFormImageBtn" type="button" title="លុបរូបភាព" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-slate-900/75 text-white flex items-center justify-center hover:bg-rose-600 transition">
                 <i data-lucide="x" class="w-3 h-3"></i>
               </button>
@@ -534,6 +539,8 @@
             </label>
             <input id="formImageFile" type="file" accept="image/*" class="hidden" />
           </div>
+          <input id="formImageUrlInput" type="url" placeholder="ឬបិទភ្ជាប់ Link រូបភាព (https://... ពី Google Drive / GitHub)" class="mt-2 w-full px-3 py-1.5 rounded-lg border border-slate-300 text-xs focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          <p id="formImageSizeInfo" class="text-[11px] text-slate-500 mt-1">បង្រួមស្វ័យប្រវត្តិ ≤320px (ក្រោម 25 KB) ឬប្រើ Link URL ដើម្បីផ្ទុកបានរាប់ពាន់រូប</p>
           <input id="formImageData" type="hidden" />
         </div>
         <div>
@@ -603,7 +610,7 @@
         <div id="receiptPrintArea" class="bg-white w-[302px] max-w-full mx-auto p-3.5 rounded-xl border border-slate-200 shadow-xs text-slate-900 text-[11px] space-y-2.5">
           <div class="border-b border-dashed border-slate-300 pb-2.5 space-y-1.5 text-center">
             <div class="space-y-0.5">
-              <div class="text-xs font-bold tracking-wide text-amber-600">វិក្កយបត្រ</div>
+              <div class="text-xs font-extrabold tracking-wide text-black">វិក្កយបត្រ</div>
               <h4 class="text-sm font-bold text-slate-900">អុឹង សុខម៉េង (ពិភពគ្រឿងម៉ូតូ)</h4>
             </div>
             <div class="text-[10px] text-slate-600 leading-snug">
@@ -619,7 +626,7 @@
             <div>
               <p>លេខវិក្កយបត្រ: <strong id="receiptNo" class="text-slate-900">#INV-0001</strong></p>
               <p>អតិថិជន: <strong id="receiptCustomer" class="text-slate-900">អតិថិជនទូទៅ</strong></p>
-              <p>បុគ្គលិក: <strong id="receiptStaff" class="text-slate-900">-</strong></p>
+              <p>អ្នកគិតលុយ: <strong id="receiptStaff" class="text-slate-900">-</strong></p>
             </div>
             <div class="text-right">
               <p>កាលបរិច្ឆេទ:</p>
@@ -628,34 +635,42 @@
             </div>
           </div>
 
-          <table class="w-full text-left border-collapse text-xs">
+          <table class="w-full text-left border-collapse text-[10px]">
             <thead>
-              <tr class="border-y border-slate-300 text-slate-600">
-                <th class="py-1.5 pr-2">ល.រ</th>
-                <th class="py-1.5 pr-2">បរិយាយមុខទំនិញ</th>
-                <th class="py-1.5 text-center">ចំនួន</th>
-                <th class="py-1.5 text-right">តម្លៃ</th>
-                <th class="py-1.5 text-right">សរុប</th>
+              <tr class="border-y border-slate-300 text-slate-700">
+                <th class="py-1 pr-1 whitespace-nowrap">No.</th>
+                <th class="py-1 pr-1">មុខទំនិញ</th>
+                <th class="py-1 pr-1 text-right whitespace-nowrap">តម្លៃ</th>
+                <th class="py-1 pr-1 text-center whitespace-nowrap">ចំនួន</th>
+                <th class="py-1 text-right whitespace-nowrap">សរុប</th>
               </tr>
             </thead>
             <tbody id="receiptItemsBody" class="divide-y divide-slate-100"></tbody>
           </table>
 
-          <div class="border-t border-dashed border-slate-300 pt-3 space-y-1 text-xs sm:text-sm">
+          <div class="border-t border-dashed border-slate-300 pt-2.5 space-y-1 text-[11px]">
             <div class="flex justify-between text-slate-600">
               <span>សរុបថ្លៃគ្រឿងបន្លាស់:</span>
-              <span id="receiptPartsSubtotal" class="font-medium">$0.00</span>
+              <span id="receiptPartsSubtotal" class="font-medium">0 ៛</span>
             </div>
             <div class="flex justify-between text-slate-600">
               <span>ថ្លៃឈ្នួលជាង:</span>
-              <span id="receiptLaborTotal" class="font-medium">$0.00</span>
+              <span id="receiptLaborTotal" class="font-medium">0 ៛</span>
             </div>
-            <div class="flex justify-between text-sm sm:text-base font-bold text-slate-900 pt-1 border-t border-slate-200">
+            <div class="flex justify-between text-xs font-bold text-slate-900 pt-1 border-t border-slate-200">
               <span>សរុបត្រូវបង់:</span>
               <div class="text-right">
                 <div id="receiptGrandKhr">0 ៛</div>
-                <div id="receiptGrandUsd" class="text-xs font-semibold text-slate-600">($0.00)</div>
+                <div id="receiptGrandUsd" class="text-[11px] font-semibold text-slate-600">($0.00)</div>
               </div>
+            </div>
+            <div class="flex justify-between text-slate-700 pt-1 border-t border-dashed border-slate-200">
+              <span>ប្រាក់ទទួល:</span>
+              <span id="receiptReceivedKhr" class="font-semibold">0 ៛</span>
+            </div>
+            <div class="flex justify-between text-slate-900 font-bold">
+              <span>ប្រាក់អាប់:</span>
+              <span id="receiptChangeKhr">0 ៛</span>
             </div>
           </div>
 
@@ -903,6 +918,9 @@
           brand: 'Honda Genuine (NCX)',
           models: ['ហុងដា ឌ្រីម ១២៥', 'ហុងដា វ៉េវ ១១០/១២៥'],
           tier: 'genuine',
+          retailKhr: 20000,
+          wholesaleKhr: 18000,
+          serviceKhr: 4000,
           priceMinUsd: 4.5,
           priceAvgUsd: 5.0,
           priceMaxUsd: 6.0,
@@ -918,6 +936,9 @@
           brand: 'Honda Genuine (NCX)',
           models: ['ហុងដា ឃ្លីក ១២៥/១៦០', 'ហុងដា ស្គូពី', 'ហុងដា ភីស៊ីអិច ១២៥/១៦០'],
           tier: 'genuine',
+          retailKhr: 22000,
+          wholesaleKhr: 20000,
+          serviceKhr: 4000,
           priceMinUsd: 5.0,
           priceAvgUsd: 5.5,
           priceMaxUsd: 6.5,
@@ -933,297 +954,13 @@
           brand: 'Honda Genuine (NCX)',
           models: ['ហុងដា ឃ្លីក ១២៥/១៦០', 'ហុងដា ស្គូពី', 'ហុងដា ភីស៊ីអិច ១២៥/១៦០'],
           tier: 'genuine',
+          retailKhr: 8000,
+          wholesaleKhr: 6000,
+          serviceKhr: 4000,
           priceMinUsd: 1.5,
           priceAvgUsd: 2.0,
           priceMaxUsd: 2.5,
           notesKm: 'គួរប្តូររៀងរាល់ ៦,០០០ ទៅ ៨,០០០ គីឡូម៉ែត្រ។'
-        },
-        {
-          id: 'p4',
-          nameKm: 'ទឹកបញ្ចុះកំដៅ Honda Coolant (0.5L)',
-          nameEn: 'Honda Pre-mix Coolant',
-          partCode: '08CLA-G01-800',
-          category: 'oil',
-          unit: 'កំប៉ុង',
-          brand: 'Honda Genuine (NCX)',
-          models: ['ហុងដា ឃ្លីក ១២៥/១៦០', 'ហុងដា ភីស៊ីអិច ១២៥/១៦០', 'យ៉ាម៉ាហា អ៊ិចសាយធ័រ ១៥០/១៥៥'],
-          tier: 'genuine',
-          priceMinUsd: 3.5,
-          priceAvgUsd: 4.5,
-          priceMaxUsd: 5.5,
-          notesKm: 'ប្រើសម្រាប់ម៉ូតូប្រព័ន្ធធុងទឹក មិនបាច់លាយទឹកបន្ថែម។'
-        },
-        {
-          id: 'p5',
-          nameKm: 'សំបកកង់មុខ IRC 70/90-17',
-          nameEn: 'IRC Front Tire 70/90-17 (Tube Type)',
-          partCode: 'IRC-NR73-709017',
-          category: 'tire',
-          brand: 'IRC Thailand',
-          models: ['ហុងដា ឌ្រីម ១២៥', 'ហុងដា វ៉េវ ១១០/១២៥', 'ស៊ូស៊ូគី ស្មាស ១១៥'],
-          tier: 'thai',
-          priceMinUsd: 11.0,
-          priceAvgUsd: 13.0,
-          priceMaxUsd: 15.0,
-          notesKm: 'សំបកកង់ប្រើពោះវៀន ស្អិតផ្លូវល្អ និងធន់នឹងផ្លូវសើម។'
-        },
-        {
-          id: 'p6',
-          nameKm: 'សំបកកង់ក្រោយ IRC 80/90-17',
-          nameEn: 'IRC Rear Tire 80/90-17 (Tube Type)',
-          partCode: 'IRC-NR73-809017',
-          category: 'tire',
-          brand: 'IRC Thailand',
-          models: ['ហុងដា ឌ្រីម ១២៥', 'ហុងដា វ៉េវ ១១០/១២៥', 'ស៊ូស៊ូគី ស្មាស ១១៥'],
-          tier: 'thai',
-          priceMinUsd: 13.5,
-          priceAvgUsd: 15.5,
-          priceMaxUsd: 18.0,
-          notesKm: 'សំបកកង់ក្រោយស្តង់ដារ ប្រើពោះវៀន។'
-        },
-        {
-          id: 'p7',
-          nameKm: 'សំបកកង់គ្មានពោះវៀន 90/90-14 (Click/Scoopy)',
-          nameEn: 'Tubeless Rear Tire 90/90-14',
-          partCode: 'IRC-SCT-909014',
-          category: 'tire',
-          brand: 'IRC Thailand',
-          models: ['ហុងដា ឃ្លីក ១២៥/១៦០', 'ហុងដា ស្គូពី'],
-          tier: 'thai',
-          priceMinUsd: 16.0,
-          priceAvgUsd: 19.0,
-          priceMaxUsd: 23.0,
-          notesKm: 'ប្រភេទ Tubeless គ្មានពោះវៀន ងាយស្រួលប៉ះពេលមុតដែកគោល។'
-        },
-        {
-          id: 'p8',
-          nameKm: 'ពោះវៀនកង់ម៉ូតូ 2.50-17',
-          nameEn: 'Inner Tube 2.50-17',
-          partCode: 'TUBE-250-17',
-          category: 'tire',
-          brand: 'Vee Rubber / IRC',
-          models: ['ហុងដា ឌ្រីម ១២៥', 'ហុងដា វ៉េវ ១១០/១២៥', 'ស៊ូស៊ូគី ស្មាស ១១៥'],
-          tier: 'standard',
-          priceMinUsd: 2.5,
-          priceAvgUsd: 3.5,
-          priceMaxUsd: 4.5,
-          notesKm: 'ពោះវៀនកៅស៊ូក្រាស់ សម្រាប់កង់រង្វង់ ១៧ អ៊ីញ។'
-        },
-        {
-          id: 'p9',
-          nameKm: 'ស្បែកហ្វ្រាំងតាំបួរ Honda Genuine (មុខ/ក្រោយ)',
-          nameEn: 'Honda Genuine Drum Brake Shoe',
-          partCode: '06430-KPH-900',
-          category: 'brake',
-          brand: 'Honda Genuine (NCX)',
-          models: ['ហុងដា ឌ្រីម ១២៥', 'ហុងដា វ៉េវ ១១០/១២៥', 'ហុងដា ស្គូពី'],
-          tier: 'genuine',
-          priceMinUsd: 4.5,
-          priceAvgUsd: 6.0,
-          priceMaxUsd: 7.5,
-          notesKm: 'ស្បែកហ្វ្រាំងសុទ្ធ មិនសូវស៊ីតាំបួរ និងចាប់ហ្វ្រាំងស្មើ។'
-        },
-        {
-          id: 'p10',
-          nameKm: 'ស្បែកហ្វ្រាំងឌីសមុខ (Disc Brake Pad)',
-          nameEn: 'Front Disc Brake Pad',
-          partCode: '06455-KVB-T01',
-          category: 'brake',
-          brand: 'Honda Genuine / Nissin',
-          models: ['ហុងដា ឃ្លីក ១២៥/១៦០', 'ហុងដា វ៉េវ ១១០/១២៥', 'ហុងដា ភីស៊ីអិច ១២៥/១៦០'],
-          tier: 'genuine',
-          priceMinUsd: 6.0,
-          priceAvgUsd: 8.5,
-          priceMaxUsd: 11.0,
-          notesKm: 'សម្រាប់ប្រព័ន្ធហ្វ្រាំងឌីសមុខ គ្មានសំឡេងរំខាន។'
-        },
-        {
-          id: 'p11',
-          nameKm: 'ស្បែកហ្វ្រាំងឌីស Exciter 150/155',
-          nameEn: 'Yamaha Exciter Brake Pad Set',
-          partCode: '2ND-F5805-00',
-          category: 'brake',
-          brand: 'Yamaha Genuine',
-          models: ['យ៉ាម៉ាហា អ៊ិចសាយធ័រ ១៥០/១៥៥'],
-          tier: 'genuine',
-          priceMinUsd: 6.5,
-          priceAvgUsd: 8.5,
-          priceMaxUsd: 11.0,
-          notesKm: 'ស្បែកហ្វ្រាំងសុទ្ធសម្រាប់ម៉ូតូ Exciter។'
-        },
-        {
-          id: 'p12',
-          nameKm: 'ឈុតច្រវាក់ និងពីញ៉ុង Honda Dream 125',
-          nameEn: 'Drive Chain & Sprocket Kit (420-14T/36T)',
-          partCode: '06406-KPH-900',
-          category: 'other',
-          unit: 'ឈុត',
-          brand: 'Honda Genuine (NCX)',
-          models: ['ហុងដា ឌ្រីម ១២៥', 'ហុងដា វ៉េវ ១១០/១២៥'],
-          tier: 'genuine',
-          priceMinUsd: 13.0,
-          priceAvgUsd: 16.0,
-          priceMaxUsd: 19.0,
-          notesKm: 'ឈុតពេញ (ច្រវាក់ + ពីញ៉ុងមុខ + ពីញ៉ុងក្រោយ)។'
-        },
-        {
-          id: 'p13',
-          nameKm: 'ច្រវាក់មាស DID 420DX (ធន់ខ្ពស់)',
-          nameEn: 'DID Heavy Duty Chain 420-106L',
-          partCode: 'DID-420-106L',
-          category: 'other',
-          brand: 'DID Japan',
-          models: ['ហុងដា ឌ្រីម ១២៥', 'ហុងដា វ៉េវ ១១០/១២៥', 'ស៊ូស៊ូគី ស្មាស ១១៥'],
-          tier: 'thai',
-          priceMinUsd: 9.0,
-          priceAvgUsd: 12.0,
-          priceMaxUsd: 15.0,
-          notesKm: 'ច្រវាក់ជប៉ុន ធន់នឹងការយារ និងការដាច់។'
-        },
-        {
-          id: 'p14',
-          nameKm: 'ខ្សែពាន Honda Click 125i / PCX (Bando)',
-          nameEn: 'Drive Belt V-Belt (Click 125i / PCX)',
-          partCode: '23100-KZR-601',
-          category: 'other',
-          unit: 'ខ្សែ',
-          brand: 'Honda Genuine / Bando',
-          models: ['ហុងដា ឃ្លីក ១២៥/១៦០', 'ហុងដា ភីស៊ីអិច ១២៥/១៦០'],
-          tier: 'genuine',
-          priceMinUsd: 15.0,
-          priceAvgUsd: 18.5,
-          priceMaxUsd: 22.0,
-          notesKm: 'គួរត្រួតពិនិត្យ និងប្តូររៀងរាល់ ២០,០០០ ទៅ ២៤,០០០ គ.ម។'
-        },
-        {
-          id: 'p15',
-          nameKm: 'ខ្សែពាន Honda Scoopy i',
-          nameEn: 'Drive Belt V-Belt (Scoopy i)',
-          partCode: '23100-K16-901',
-          category: 'other',
-          unit: 'ខ្សែ',
-          brand: 'Honda Genuine (NCX)',
-          models: ['ហុងដា ស្គូពី'],
-          tier: 'genuine',
-          priceMinUsd: 12.5,
-          priceAvgUsd: 15.0,
-          priceMaxUsd: 18.0,
-          notesKm: 'ខ្សែពានសុទ្ធសម្រាប់ម៉ូតូ Scoopy i។'
-        },
-        {
-          id: 'p16',
-          nameKm: 'អាគុយស្ងួត GS 12V 5Ah (GTZ5S)',
-          nameEn: 'GS Maintenance-Free Battery 12V 5Ah',
-          partCode: 'GS-GTZ5S',
-          category: 'battery',
-          unit: 'ប្រអប់',
-          brand: 'GS Battery',
-          models: ['ហុងដា ឌ្រីម ១២៥', 'ហុងដា វ៉េវ ១១០/១២៥', 'ហុងដា ស្គូពី', 'ស៊ូស៊ូគី ស្មាស ១១៥'],
-          tier: 'thai',
-          priceMinUsd: 13.0,
-          priceAvgUsd: 16.0,
-          priceMaxUsd: 19.0,
-          notesKm: 'អាគុយស្ងួតមិនបាច់ថែមទឹកអាស៊ីត ដេរម៉ាស៊ីនស្ទុះល្អ។'
-        },
-        {
-          id: 'p17',
-          nameKm: 'អាគុយស្ងួត GS 12V 7Ah (GTZ7S / PCX & Click)',
-          nameEn: 'GS Battery 12V 7Ah (Idling Stop)',
-          partCode: 'GS-GTZ7S',
-          category: 'battery',
-          unit: 'ប្រអប់',
-          brand: 'GS Battery',
-          models: ['ហុងដា ឃ្លីក ១២៥/១៦០', 'ហុងដា ភីស៊ីអិច ១២៥/១៦០', 'យ៉ាម៉ាហា អ៊ិចសាយធ័រ ១៥០/១៥៥'],
-          tier: 'thai',
-          priceMinUsd: 18.0,
-          priceAvgUsd: 22.0,
-          priceMaxUsd: 26.0,
-          notesKm: 'សម្រាប់ម៉ូតូមានប្រព័ន្ធ Idling Stop ឬ Smart Key។'
-        },
-        {
-          id: 'p18',
-          nameKm: 'ប៊ូហ្ស៊ី NGK (CPR6EA-9)',
-          nameEn: 'NGK Spark Plug CPR6EA-9',
-          partCode: 'NGK-CPR6EA-9',
-          category: 'electrical',
-          brand: 'NGK Japan',
-          models: ['ហុងដា ឌ្រីម ១២៥', 'ហុងដា វ៉េវ ១១០/១២៥', 'ហុងដា ឃ្លីក ១២៥/១៦០'],
-          tier: 'thai',
-          priceMinUsd: 2.5,
-          priceAvgUsd: 3.5,
-          priceMaxUsd: 4.5,
-          notesKm: 'ជួយឲ្យចំហេះសាំងស្អាត និងបញ្ឆេះម៉ាស៊ីនងាយស្រួល។'
-        },
-        {
-          id: 'p19',
-          nameKm: 'អំពូលភ្លើងមុខ LED (H4 / HS1)',
-          nameEn: 'LED Headlight Bulb 12V',
-          partCode: 'LED-H4-12V',
-          category: 'electrical',
-          brand: 'Philips / Osram',
-          models: ['ហុងដា ឌ្រីម ១២៥', 'ហុងដា វ៉េវ ១១០/១២៥', 'យ៉ាម៉ាហា អ៊ិចសាយធ័រ ១៥០/១៥៥'],
-          tier: 'thai',
-          priceMinUsd: 6.0,
-          priceAvgUsd: 8.5,
-          priceMaxUsd: 12.0,
-          notesKm: 'ភ្លឺច្បាស់ ស៊ីភ្លើងតិច មិនក្តៅចង្កៀង។'
-        },
-        {
-          id: 'p20',
-          nameKm: 'សំបុកអ៊ែរ / តម្រងខ្យល់ Honda Dream 125',
-          nameEn: 'Air Cleaner Element (Dream 125)',
-          partCode: '17210-KPH-900',
-          category: 'engine',
-          brand: 'Honda Genuine (NCX)',
-          models: ['ហុងដា ឌ្រីម ១២៥', 'ហុងដា វ៉េវ ១១០/១២៥'],
-          tier: 'genuine',
-          priceMinUsd: 4.0,
-          priceAvgUsd: 5.5,
-          priceMaxUsd: 7.0,
-          notesKm: 'គួរប្តូររៀងរាល់ ១២,០០០ គីឡូម៉ែត្រ ដើម្បីសន្សំសំចៃសាំង។'
-        },
-        {
-          id: 'p21',
-          nameKm: 'សំបុកអ៊ែរ Honda Click 125i / PCX',
-          nameEn: 'Air Filter Element (Click 125i / PCX)',
-          partCode: '17210-KZR-600',
-          category: 'engine',
-          brand: 'Honda Genuine (NCX)',
-          models: ['ហុងដា ឃ្លីក ១២៥/១៦០', 'ហុងដា ភីស៊ីអិច ១២៥/១៦០'],
-          tier: 'genuine',
-          priceMinUsd: 5.5,
-          priceAvgUsd: 7.0,
-          priceMaxUsd: 9.0,
-          notesKm: 'តម្រងខ្យល់ប្រភេទក្រដាសសើម មិនគួរផ្លុំខ្យល់សម្អាតទេ។'
-        },
-        {
-          id: 'p22',
-          nameKm: 'គ្រាប់ប៉ូឡូ និងកូនក្រឡឹង (Roller Weight Set)',
-          nameEn: 'Variator Roller Weight Set (6 pcs)',
-          partCode: '22123-KWN-900',
-          category: 'engine',
-          brand: 'Honda Genuine (NCX)',
-          models: ['ហុងដា ឃ្លីក ១២៥/១៦០', 'ហុងដា ស្គូពី', 'ហុងដា ភីស៊ីអិច ១២៥/១៦០'],
-          tier: 'genuine',
-          priceMinUsd: 6.0,
-          priceAvgUsd: 8.0,
-          priceMaxUsd: 10.5,
-          notesKm: 'ជួយឲ្យម៉ូតូអូតូស្ទុះរលូន មិនញ័រពេលចេញដំណើរ។'
-        },
-        {
-          id: 'p23',
-          nameKm: 'ខ្សែហ្គែរ / ខ្សែហ្វ្រាំង (ថៃ)',
-          nameEn: 'Throttle / Brake Cable',
-          partCode: '17910-KPH-900',
-          category: 'engine',
-          unit: 'ខ្សែ',
-          brand: 'Thailand OEM',
-          models: ['ហុងដា ឌ្រីម ១២៥', 'ហុងដា វ៉េវ ១១០/១២៥', 'ស៊ូស៊ូគី ស្មាស ១១៥'],
-          tier: 'standard',
-          priceMinUsd: 3.0,
-          priceAvgUsd: 4.0,
-          priceMaxUsd: 5.5,
-          notesKm: 'ខ្សែហ្គែរទន់ ស្រួលបត់បែន មិនងាយកក។'
         }
       ];
 
@@ -1241,15 +978,27 @@
         service: 'តម្លៃសេវា'
       };
 
-      function getPartPriceByType(part, priceType) {
+      function getPartKhrByType(part, priceType) {
         if (!part) return 0;
+        const rate = settings.exchangeRate || 4000;
         if (priceType === 'wholesale') {
-          return part.wholesaleUsd != null ? part.wholesaleUsd : (part.priceMinUsd || 0);
+          if (part.wholesaleKhr != null) return Number(part.wholesaleKhr) || 0;
+          const usd = part.wholesaleUsd != null ? part.wholesaleUsd : (part.priceMinUsd || 0);
+          return Math.round((usd * rate) / 100) * 100;
         }
         if (priceType === 'service') {
-          return part.serviceUsd != null ? part.serviceUsd : 1.0;
+          if (part.serviceKhr != null) return Number(part.serviceKhr) || 0;
+          const usd = part.serviceUsd != null ? part.serviceUsd : 1.0;
+          return Math.round((usd * rate) / 100) * 100;
         }
-        return part.priceAvgUsd || 0;
+        if (part.retailKhr != null) return Number(part.retailKhr) || 0;
+        return Math.round(((part.priceAvgUsd || 0) * rate) / 100) * 100;
+      }
+
+      function getPartPriceByType(part, priceType) {
+        if (!part) return 0;
+        const rate = settings.exchangeRate || 4000;
+        return getPartKhrByType(part, priceType) / rate;
       }
 
       function updateEstimatePriceModeButtons() {
@@ -1348,7 +1097,9 @@
       function saveParts() {
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(parts));
-        } catch (e) {}
+        } catch (e) {
+          showToast('ទំហំផ្ទុកក្នុងម៉ាស៊ីនពេញហើយ — សូមប្រើ Link រូបភាព (URL) ជំនួស!');
+        }
         syncPartsToSheet(false);
       }
 
@@ -1489,7 +1240,7 @@
                 <div>
                   ${p.imageUrl ? `
                     <div class="mb-3 rounded-xl overflow-hidden border border-slate-100 bg-slate-50 cursor-pointer part-detail-trigger" data-id="${p.id}">
-                      <img src="${p.imageUrl}" alt="${p.nameKm}" class="w-full h-36 object-cover max-w-full" />
+                      <img src="${normalizeImageUrl(p.imageUrl)}" alt="${p.nameKm}" referrerpolicy="no-referrer" class="w-full h-36 object-cover max-w-full" />
                     </div>
                   ` : ''}
                   <div class="flex items-start justify-between gap-2 mb-2">
@@ -1617,6 +1368,20 @@
         document.getElementById('drawerGrandUsd').textContent = `(${formatUsd(grandUsd)})`;
         document.getElementById('statCartTotal').innerHTML = formatPriceDisplay(grandUsd);
 
+        const grandKhrCheck = Math.round((grandUsd * (settings.exchangeRate || 4000)) / 100) * 100;
+        const recKhrVal = Math.max(0, Number(document.getElementById('receivedKhrInput').value) || 0);
+        const recWarnEl = document.getElementById('receivedKhrWarning');
+        const recInputEl = document.getElementById('receivedKhrInput');
+        if (recKhrVal > 0 && recKhrVal < grandKhrCheck) {
+          recWarnEl.classList.remove('hidden');
+          recInputEl.classList.add('border-rose-500', 'ring-1', 'ring-rose-500');
+          recInputEl.classList.remove('border-slate-300');
+        } else {
+          recWarnEl.classList.add('hidden');
+          recInputEl.classList.remove('border-rose-500', 'ring-1', 'ring-rose-500');
+          recInputEl.classList.add('border-slate-300');
+        }
+
         if (window.lucide) window.lucide.createIcons();
       }
 
@@ -1640,7 +1405,7 @@
         document.getElementById('detailBody').innerHTML = `
           ${p.imageUrl ? `
             <div class="rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
-              <img src="${p.imageUrl}" alt="${p.nameKm}" class="w-full max-h-56 object-contain mx-auto" />
+              <img src="${normalizeImageUrl(p.imageUrl)}" alt="${p.nameKm}" referrerpolicy="no-referrer" class="w-full max-h-56 object-contain mx-auto" />
             </div>
           ` : ''}
           <div class="flex items-center justify-between gap-2">
@@ -1681,21 +1446,43 @@
         document.getElementById('detailModal').classList.remove('hidden');
       }
 
+      function normalizeImageUrl(rawUrl) {
+        let val = (rawUrl || '').trim();
+        if (!val) return '';
+        const driveMatch = val.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=|thumbnail\?(?:[^#]*&)?id=)([a-zA-Z0-9_-]+)/);
+        if (driveMatch && driveMatch[1]) {
+          return `https://lh3.googleusercontent.com/d/${driveMatch[1]}`;
+        }
+        return val;
+      }
+
       function setFormImagePreview(dataUrl) {
         const box = document.getElementById('formImagePreviewBox');
         const img = document.getElementById('formImagePreview');
         const hidden = document.getElementById('formImageData');
         const label = document.getElementById('formImageLabel');
+        const sizeInfo = document.getElementById('formImageSizeInfo');
         if (dataUrl) {
           img.src = dataUrl;
           hidden.value = dataUrl;
           box.classList.remove('hidden');
           label.textContent = 'ប្តូររូបភាពថ្មី';
+          if (sizeInfo) {
+            if (dataUrl.startsWith('data:image/')) {
+              const approxKb = Math.max(1, Math.round((dataUrl.length * 0.75) / 1024));
+              sizeInfo.textContent = `ទំហំរូបភាពក្រោយបង្រួម៖ ~${approxKb} KB (សមស្របសម្រាប់ផ្ទុកច្រើន)`;
+            } else {
+              sizeInfo.textContent = 'កំពុងប្រើ Link រូបភាពខាងក្រៅ (មិនស៊ីទំហំផ្ទុកក្នុងម៉ាស៊ីន)';
+            }
+          }
         } else {
           img.src = '';
           hidden.value = '';
           box.classList.add('hidden');
           label.textContent = 'ជ្រើសរើសរូបភាព (JPG, PNG)';
+          if (sizeInfo) {
+            sizeInfo.textContent = 'បង្រួមស្វ័យប្រវត្តិ ≤320px (ក្រោម 25 KB) ឬប្រើ Link URL ដើម្បីផ្ទុកបានរាប់ពាន់រូប';
+          }
         }
       }
 
@@ -1747,17 +1534,15 @@
           document.getElementById('formCategory').value = p.category;
           document.getElementById('formTier').value = p.tier;
           document.getElementById('formUnit').value = p.unit || 'ឯកតា';
-          const retailUsd = p.priceAvgUsd || 0;
-          const wholesaleUsd = p.wholesaleUsd != null ? p.wholesaleUsd : (p.priceMinUsd || 0);
-          const serviceUsd = p.serviceUsd != null ? p.serviceUsd : 1.0;
-          document.getElementById('formRetailKhr').value = Math.round((retailUsd * settings.exchangeRate) / 100) * 100;
-          document.getElementById('formWholesaleKhr').value = Math.round((wholesaleUsd * settings.exchangeRate) / 100) * 100;
-          document.getElementById('formServiceKhr').value = Math.round((serviceUsd * settings.exchangeRate) / 100) * 100;
+          document.getElementById('formRetailKhr').value = getPartKhrByType(p, 'retail');
+          document.getElementById('formWholesaleKhr').value = getPartKhrByType(p, 'wholesale');
+          document.getElementById('formServiceKhr').value = getPartKhrByType(p, 'service');
           const partModels = p.models || [];
           renderModelCheckboxes(partModels);
           const extraModels = partModels.filter((m) => !STANDARD_MODELS.includes(m));
           document.getElementById('formOtherModels').value = extraModels.join(', ');
           document.getElementById('formNotes').value = p.notesKm || '';
+          document.getElementById('formImageUrlInput').value = (p.imageUrl && p.imageUrl.startsWith('http')) ? p.imageUrl : '';
           if (p.imageUrl) setFormImagePreview(p.imageUrl);
           document.getElementById('deletePartBtn').classList.remove('hidden');
         } else {
@@ -1834,6 +1619,19 @@
           showToast('សូមបញ្ចូលគ្រឿងបន្លាស់ ឬថ្លៃឈ្នួលជាងជាមុនសិន!');
           return;
         }
+        const checkPartsTotal = entries.reduce((sum, [id, item]) => {
+          const p = parts.find((x) => x.id === id);
+          if (!p) return sum;
+          const pType = item.priceType || estimatePriceMode;
+          return sum + getPartPriceByType(p, pType) * item.qty;
+        }, 0);
+        const checkGrandKhr = Math.round(((checkPartsTotal + laborFeeUsd) * (settings.exchangeRate || 4000)) / 100) * 100;
+        const checkRecKhr = Math.max(0, Number(document.getElementById('receivedKhrInput').value) || 0);
+        if (checkRecKhr > 0 && checkRecKhr < checkGrandKhr) {
+          showToast('ប្រាក់ទទួលមិនគ្រប់គ្រាន់ សូមពិនិត្យឡើងវិញ');
+          document.getElementById('receivedKhrInput').focus();
+          return;
+        }
         const now = new Date();
         const invNum = 'INV-' + String(now.getTime()).slice(-6);
         const dateOnlyStr = now.toLocaleDateString('km-KH', {
@@ -1869,21 +1667,27 @@
             partsSubtotal += lineTotal;
             return `
               <tr>
-                <td class="py-1.5 pr-2 text-slate-500">${idx + 1}</td>
-                <td class="py-1.5 pr-2 font-medium text-slate-900">${p.nameKm}</td>
-                <td class="py-1.5 text-center">${item.qty} ${p.unit || ''}</td>
-                <td class="py-1.5 text-right">${formatKhr(unitUsd)}</td>
-                <td class="py-1.5 text-right font-semibold">${formatKhr(lineTotal)}</td>
+                <td class="py-1 pr-1 text-slate-500 whitespace-nowrap">${idx + 1}</td>
+                <td class="py-1 pr-1 font-medium text-slate-900 max-w-[105px] truncate whitespace-nowrap">${p.nameKm}</td>
+                <td class="py-1 pr-1 text-right whitespace-nowrap">${formatKhr(unitUsd)}</td>
+                <td class="py-1 pr-1 text-center whitespace-nowrap">${item.qty}</td>
+                <td class="py-1 text-right font-semibold whitespace-nowrap">${formatKhr(lineTotal)}</td>
               </tr>
             `;
           }).join('');
         }
 
         const grandUsd = partsSubtotal + laborFeeUsd;
+        const grandKhr = Math.round((grandUsd * (settings.exchangeRate || 4000)) / 100) * 100;
+        const receivedKhr = Math.max(0, Number(document.getElementById('receivedKhrInput').value) || 0);
+        const changeKhr = Math.max(0, receivedKhr - grandKhr);
+
         document.getElementById('receiptPartsSubtotal').textContent = formatKhr(partsSubtotal);
         document.getElementById('receiptLaborTotal').textContent = formatKhr(laborFeeUsd);
         document.getElementById('receiptGrandKhr').textContent = formatKhr(grandUsd);
         document.getElementById('receiptGrandUsd').textContent = `(${formatUsd(grandUsd)})`;
+        document.getElementById('receiptReceivedKhr').textContent = receivedKhr.toLocaleString('en-US') + ' ៛';
+        document.getElementById('receiptChangeKhr').textContent = changeKhr.toLocaleString('en-US') + ' ៛';
 
         document.getElementById('receiptModal').classList.remove('hidden');
         if (window.lucide) window.lucide.createIcons();
@@ -2300,11 +2104,15 @@
           laborFeeUsd = khrVal / (settings.exchangeRate || 4000);
           renderEstimate();
         });
+        document.getElementById('receivedKhrInput').addEventListener('input', () => {
+          renderEstimate();
+        });
 
         document.getElementById('clearEstimateBtn').addEventListener('click', () => {
           estimateCart = {};
           laborFeeUsd = 0;
-          document.getElementById('laborFeeInput').value = 0;
+          document.getElementById('laborFeeInput').value = '';
+          document.getElementById('receivedKhrInput').value = '';
           renderEstimate();
           renderParts();
           showToast('បានសម្អាតតារាងគិតថ្លៃ');
@@ -2407,8 +2215,10 @@
           const reader = new FileReader();
           reader.onload = (ev) => {
             const img = new Image();
-            img.onload = () => {
-              const maxDim = 360;
+            img.onload = async () => {
+              const apiUrl = (settings.sheetApiUrl || '').trim();
+              const hasDriveSync = apiUrl && apiUrl.startsWith('https://');
+              const maxDim = hasDriveSync ? 600 : 320;
               let w = img.width;
               let h = img.height;
               if (w > maxDim || h > maxDim) {
@@ -2424,17 +2234,78 @@
               canvas.width = w;
               canvas.height = h;
               const ctx = canvas.getContext('2d');
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, w, h);
               ctx.drawImage(img, 0, 0, w, h);
-              const compressed = canvas.toDataURL('image/jpeg', 0.65);
+
+              let compressed = canvas.toDataURL('image/jpeg', hasDriveSync ? 0.78 : 0.62);
+              if (!hasDriveSync) {
+                for (const q of [0.52, 0.42, 0.34]) {
+                  if (compressed.length <= 34000) break;
+                  compressed = canvas.toDataURL('image/jpeg', q);
+                }
+              }
+
+              document.getElementById('formImageUrlInput').value = '';
               setFormImagePreview(compressed);
+
+              if (hasDriveSync) {
+                const sizeInfo = document.getElementById('formImageSizeInfo');
+                if (sizeInfo) sizeInfo.textContent = 'កំពុងបង្ហោះរូបភាពចូល Google Drive ដោយស្វ័យប្រវត្តិ...';
+                try {
+                  const codeVal = (document.getElementById('formCode').value || 'part').trim();
+                  const base64Data = compressed.split(',')[1] || '';
+                  const res = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                      action: 'uploadImage',
+                      fileName: `part_${codeVal}_${Date.now()}.jpg`,
+                      imageBase64: base64Data
+                    })
+                  });
+                  if (res.ok) {
+                    const data = await res.json();
+                    if (data && data.ok && data.imageUrl) {
+                      document.getElementById('formImageUrlInput').value = data.imageUrl;
+                      setFormImagePreview(data.imageUrl);
+                      if (sizeInfo) sizeInfo.textContent = 'បានរក្សាទុកក្នុង Google Drive រួចរាល់ (មិនស៊ីទំហំម៉ាស៊ីន)';
+                      showToast('បានបង្ហោះរូបភាពចូល Google Drive រួចរាល់');
+                      return;
+                    }
+                  }
+                  throw new Error('Upload failed');
+                } catch (err) {
+                  if (sizeInfo) sizeInfo.textContent = 'បង្ហោះចូល Google Drive មិនបាន — រក្សាទុករូបភាពក្នុងម៉ាស៊ីនជំនួស';
+                  showToast('បង្ហោះចូល Drive មិនបាន (ប្រើរូបក្នុងម៉ាស៊ីនជំនួស)');
+                }
+              }
             };
             img.src = ev.target.result;
           };
           reader.readAsDataURL(file);
         });
 
+        const handleImageUrlInput = (e) => {
+          const val = normalizeImageUrl(e.target.value);
+          if (val !== (e.target.value || '').trim()) {
+            e.target.value = val;
+          }
+          if (!val) {
+            setFormImagePreview('');
+            return;
+          }
+          if (val.startsWith('http://') || val.startsWith('https://')) {
+            document.getElementById('formImageFile').value = '';
+            setFormImagePreview(val);
+          }
+        };
+        document.getElementById('formImageUrlInput').addEventListener('input', handleImageUrlInput);
+        document.getElementById('formImageUrlInput').addEventListener('change', handleImageUrlInput);
+
         document.getElementById('clearFormImageBtn').addEventListener('click', () => {
           document.getElementById('formImageFile').value = '';
+          document.getElementById('formImageUrlInput').value = '';
           setFormImagePreview('');
         });
 
@@ -2479,13 +2350,16 @@
             category: document.getElementById('formCategory').value,
             tier: document.getElementById('formTier').value,
             unit: document.getElementById('formUnit').value || 'ឯកតា',
+            retailKhr: Number(document.getElementById('formRetailKhr').value) || 0,
+            wholesaleKhr: Number(document.getElementById('formWholesaleKhr').value) || 0,
+            serviceKhr: Number(document.getElementById('formServiceKhr').value) || 0,
             priceMinUsd: (Number(document.getElementById('formWholesaleKhr').value) || 0) / settings.exchangeRate,
             priceAvgUsd: (Number(document.getElementById('formRetailKhr').value) || 0) / settings.exchangeRate,
             priceMaxUsd: ((Number(document.getElementById('formRetailKhr').value) || 0) + (Number(document.getElementById('formServiceKhr').value) || 0)) / settings.exchangeRate,
             wholesaleUsd: (Number(document.getElementById('formWholesaleKhr').value) || 0) / settings.exchangeRate,
             serviceUsd: (Number(document.getElementById('formServiceKhr').value) || 0) / settings.exchangeRate,
             models: modelsArr.length ? modelsArr : ['ទូទៅ'],
-            imageUrl: document.getElementById('formImageData').value || '',
+            imageUrl: normalizeImageUrl(document.getElementById('formImageUrlInput').value || document.getElementById('formImageData').value || ''),
             notesKm: document.getElementById('formNotes').value.trim()
           };
 
