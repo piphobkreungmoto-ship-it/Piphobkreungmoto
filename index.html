@@ -1121,7 +1121,7 @@
           const res = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'syncAll', parts })
+            body: JSON.stringify({ action: 'syncAll', exchangeRate: settings.exchangeRate || 4000, parts })
           });
           if (!res.ok) throw new Error('HTTP ' + res.status);
           updateSheetSyncBadge('បានភ្ជាប់ Google Sheets', true);
