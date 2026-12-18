@@ -498,6 +498,7 @@
               <option value="កេស">កេស</option>
               <option value="ឈុត">ឈុត</option>
               <option value="សសៃ">សសៃ</option>
+              <option value="គ្រាប់">គ្រាប់</option>
               <option value="ឯកតា" selected>ឯកតា</option>
             </select>
           </div>
@@ -1057,14 +1058,23 @@
           const res = await fetch(url, { method: 'GET' });
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const data = await res.json();
+          if (data && data.ok === false) {
+            throw new Error(data.error || 'Apps Script error');
+          }
           if (Array.isArray(data.parts) && data.parts.length > 0) {
-            parts = data.parts;
+            parts = data.parts.map((p) => ({
+              ...p,
+              imageUrl: normalizeImageUrl(p.imageUrl || '')
+            }));
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(parts)); } catch (e) {}
             renderParts();
             renderEstimate();
+            updateSheetSyncBadge('បានភ្ជាប់ Google Sheets', true);
+            if (showNotice) showToast('បានទាញទិន្នន័យពី Google Sheets រួចរាល់');
+          } else {
+            updateSheetSyncBadge('Google Sheets ទទេ', true);
+            if (showNotice) showToast('ក្នុង Google Sheets មិនទាន់មានទិន្នន័យទេ (សូមចុច បញ្ជូនឡើង Sheet ជាមុន)');
           }
-          updateSheetSyncBadge('បានភ្ជាប់ Google Sheets', true);
-          if (showNotice) showToast('បានទាញទិន្នន័យពី Google Sheets រួចរាល់');
           return true;
         } catch (err) {
           updateSheetSyncBadge('ភ្ជាប់ Sheet មិនបាន (ប្រើទិន្នន័យក្នុងម៉ាស៊ីន)', false);
