@@ -1062,10 +1062,40 @@
             throw new Error(data.error || 'Apps Script error');
           }
           if (Array.isArray(data.parts) && data.parts.length > 0) {
-            parts = data.parts.map((p) => ({
-              ...p,
-              imageUrl: normalizeImageUrl(p.imageUrl || '')
-            }));
+            const rate = settings.exchangeRate || 4000;
+            const parseNum = (v) => {
+              if (v === null || v === undefined || String(v).trim() === '') return null;
+              const n = Number(String(v).replace(/[,៛$\s]/g, ''));
+              return Number.isFinite(n) ? n : null;
+            };
+            parts = data.parts.map((p) => {
+              const rawRetailKhr = parseNum(p.retailKhr);
+              const rawWholesaleKhr = parseNum(p.wholesaleKhr);
+              const rawServiceKhr = parseNum(p.serviceKhr);
+
+              const retailKhr = rawRetailKhr !== null
+                ? rawRetailKhr
+                : Math.round(((parseNum(p.priceAvgUsd) || 0) * rate) / 100) * 100;
+              const wholesaleKhr = rawWholesaleKhr !== null
+                ? rawWholesaleKhr
+                : Math.round(((parseNum(p.wholesaleUsd) ?? parseNum(p.priceMinUsd) ?? 0) * rate) / 100) * 100;
+              const serviceKhr = rawServiceKhr !== null
+                ? rawServiceKhr
+                : Math.round(((parseNum(p.serviceUsd) ?? 0) * rate) / 100) * 100;
+
+              return {
+                ...p,
+                retailKhr,
+                wholesaleKhr,
+                serviceKhr,
+                priceAvgUsd: retailKhr / rate,
+                priceMinUsd: wholesaleKhr / rate,
+                wholesaleUsd: wholesaleKhr / rate,
+                serviceUsd: serviceKhr / rate,
+                priceMaxUsd: (retailKhr + serviceKhr) / rate,
+                imageUrl: normalizeImageUrl(p.imageUrl || '')
+              };
+            });
             try { localStorage.setItem(STORAGE_KEY, JSON.stringify(parts)); } catch (e) {}
             renderParts();
             renderEstimate();
@@ -1232,8 +1262,8 @@
           document.getElementById('statAvgPrice').innerHTML = formatPriceDisplay(0);
         } else {
           empty.classList.add('hidden');
-          const minUsd = Math.min(...filtered.map((p) => p.priceAvgUsd));
-          const avgUsd = filtered.reduce((sum, p) => sum + p.priceAvgUsd, 0) / filtered.length;
+          const minUsd = Math.min(...filtered.map((p) => getPartPriceByType(p, 'retail')));
+          const avgUsd = filtered.reduce((sum, p) => sum + getPartPriceByType(p, 'retail'), 0) / filtered.length;
           document.getElementById('statMinPrice').innerHTML = formatPriceDisplay(minUsd);
           document.getElementById('statAvgPrice').innerHTML = formatPriceDisplay(avgUsd);
 
@@ -1276,11 +1306,11 @@
                   <div class="flex items-baseline justify-between gap-2 mb-3">
                     <div>
                       <p class="text-[11px] text-slate-400">តម្លៃរាយ (១ ${p.unit || 'ឯកតា'})</p>
-                      <div class="text-lg font-bold text-amber-600">${formatPriceDisplay(p.priceAvgUsd)}</div>
+                      <div class="text-lg font-bold text-amber-600">${formatPriceDisplay(getPartPriceByType(p, 'retail'))}</div>
                     </div>
                     <div class="text-right text-[11px] text-slate-500 space-y-0.5">
-                      <div>ដុំ: <span class="font-semibold text-slate-700">${formatKhr(p.wholesaleUsd != null ? p.wholesaleUsd : p.priceMinUsd)}</span></div>
-                      <div>សេវា: <span class="font-semibold text-slate-700">${formatKhr(p.serviceUsd != null ? p.serviceUsd : 1.0)}</span></div>
+                      <div>ដុំ: <span class="font-semibold text-slate-700">${formatKhr(getPartPriceByType(p, 'wholesale'))}</span></div>
+                      <div>សេវា: <span class="font-semibold text-slate-700">${formatKhr(getPartPriceByType(p, 'service'))}</span></div>
                     </div>
                   </div>
 
@@ -1437,8 +1467,8 @@
             </div>
             <div>
               <p class="text-xs text-slate-500">តម្លៃរាយ / ដុំ / សេវា</p>
-              <p class="font-bold text-amber-600">រាយ: ${formatKhr(p.priceAvgUsd)} (${formatUsd(p.priceAvgUsd)})</p>
-              <p class="text-[11px] text-slate-600">ដុំ: ${formatKhr(p.wholesaleUsd != null ? p.wholesaleUsd : p.priceMinUsd)} • សេវា: ${formatKhr(p.serviceUsd != null ? p.serviceUsd : 1.0)}</p>
+              <p class="font-bold text-amber-600">រាយ: ${formatKhr(getPartPriceByType(p, 'retail'))} (${formatUsd(getPartPriceByType(p, 'retail'))})</p>
+              <p class="text-[11px] text-slate-600">ដុំ: ${formatKhr(getPartPriceByType(p, 'wholesale'))} • សេវា: ${formatKhr(getPartPriceByType(p, 'service'))}</p>
             </div>
           </div>
           <div>
